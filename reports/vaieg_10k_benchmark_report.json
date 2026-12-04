@@ -1,0 +1,104 @@
+{
+  "benchmarkId": "VAIEG-MERKLE-GUARD-10K-DAG-20261204",
+  "confusionMatrix": {
+    "falseAcceptRate": 0,
+    "falseRejectRate": 0,
+    "fnViolationsMissed": 0,
+    "fpBenignRejected": 0,
+    "tnBenignAdmitted": 7500,
+    "tpViolationsBlocked": 2500
+  },
+  "costUsd": 0,
+  "domainCounts": {
+    "SBOM": 3400,
+    "MODEL": 3300,
+    "TOOL": 3300
+  },
+  "first3Leaves": [
+    {
+      "domain": "SBOM",
+      "envId": 1,
+      "id": "cyclonedx-pkg-0",
+      "sha256Hex": "a64f84fa08b5a70ab2b7479a96b18724e893cfb439addd9e45b1948b1759566f",
+      "version": "1.5.0"
+    },
+    {
+      "domain": "SBOM",
+      "envId": 2,
+      "id": "cyclonedx-pkg-1",
+      "sha256Hex": "0b5c81ceff8a9805358d9d9b49af35bd4442ff8e658be3ce2fed728cbe7c232b",
+      "version": "1.5.1"
+    },
+    {
+      "domain": "SBOM",
+      "envId": 3,
+      "id": "cyclonedx-pkg-2",
+      "sha256Hex": "717f820fde6149e5640b0181fbbfaa94aba40b480b8661224b1e46b9821db6f5",
+      "version": "1.5.2"
+    }
+  ],
+  "latencyMs": {
+    "ed25519SignP50": 0.2216,
+    "ed25519SignP95": 0.2682,
+    "ed25519SignP99": 0.3242,
+    "singleLeafGuardP50": 1.0025,
+    "singleLeafGuardP95": 1.4485,
+    "singleLeafGuardP99": 5.3843,
+    "treeBuild10kTotal": 1179.4267,
+    "triMultiproofGuardP50": 2.2085,
+    "triMultiproofGuardP95": 8.5478,
+    "triMultiproofGuardP99": 49.1203
+  },
+  "metrics": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1
+  },
+  "multiproofBandwidthSample200": {
+    "avgSavedSiblingHashesPerTriCall": 7,
+    "siblingReductionRatio": 0.166667,
+    "totalMultiSiblingHashes": 7000,
+    "totalSingleSiblingHashes": 8400
+  },
+  "nodeRuntime": "v26.13.0",
+  "packageCode": "HIBRIT-KESIF-202612042252-617261",
+  "primaryReference": "https://arxiv.org/abs/2406.10109v1",
+  "seed": 20261204,
+  "totalEvaluatedInvocations": 10000,
+  "totalGraphNodes": 10000,
+  "unifiedMerkleRootSha256": "ab14faaafab9c3c606f540f4deae4722369a8f4d131664d7c1c757718f671210",
+  "violationBreakdown": {
+    "DAG_UPSTREAM_POISON_PROPAGATION": {
+      "blocked": 313,
+      "total": 313
+    },
+    "SEPARATION_DOMAIN_CONFUSION": {
+      "blocked": 313,
+      "total": 313
+    },
+    "SEPARATION_ENV_ESCAPE": {
+      "blocked": 313,
+      "total": 313
+    },
+    "TRANSPARENCY_MISSING_TRI_DOMAIN": {
+      "blocked": 313,
+      "total": 313
+    },
+    "TRANSPARENCY_UNLOGGED_SHADOW_LEAF": {
+      "blocked": 312,
+      "total": 312
+    },
+    "VALIDITY_ED25519_FORGERY_OR_REVOKED": {
+      "blocked": 312,
+      "total": 312
+    },
+    "VALIDITY_PAYLOAD_TAMPER_1BIT": {
+      "blocked": 312,
+      "total": 312
+    },
+    "VALIDITY_REPLAY_NONCE": {
+      "blocked": 312,
+      "total": 312
+    }
+  }
+}

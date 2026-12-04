@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "vaieg-merkle-guard: Tri-Domain WebCrypto SHA-256 Merkle & Ed25519 Edge Guard with Pure-Init Lean 4 Proofs"
+message: "If you use this software or formalization, please cite it using the metadata below."
+type: software
+version: 0.1.0
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/alpalbayrak91-boop/vaieg-merkle-guard"
+authors:
+  - name: "AlpLab Research"
+references:
+  - type: article
+    title: "SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties"
+    authors:
+      - family-names: "Okafor"
+        given-names: "Chinenye"
+      - family-names: "Schorlemmer"
+        given-names: "Taylor R."
+      - family-names: "Torres-Arias"
+        given-names: "Santiago"
+      - family-names: "Davis"
+        given-names: "James C."
+    year: 2024
+    url: "https://arxiv.org/abs/2406.10109v1"
