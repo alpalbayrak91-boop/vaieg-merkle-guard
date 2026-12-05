@@ -1,0 +1,3250 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "prov": "http://www.w3.org/ns/prov#",
+    "sec": "https://w3id.org/security/data-integrity/v2#",
+    "spdx": "https://spdx.org/rdf/3.0.1/terms/Core/",
+    "slsa": "https://slsa.dev/provenance/v1#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "vaieg": "https://alplab.dev/ns/vaieg-tiered-merkle/v1#",
+    "chainId": "vaieg:chainId",
+    "createdAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "verificationMethod": "sec:verificationMethod",
+    "publicKeyHex": "vaieg:publicKeyHex",
+    "publicKeyJwk": "sec:publicKeyJwk",
+    "signedTierRoots": "vaieg:signedTierRoots",
+    "signedSuperRoot": "vaieg:signedSuperRoot",
+    "artifacts": "vaieg:artifacts",
+    "multiproofs": "vaieg:multiproofs",
+    "quantitativeAssessment": "vaieg:quantitativeAssessment",
+    "artifactId": "vaieg:artifactId",
+    "tier": "vaieg:tier",
+    "platform": "vaieg:platform",
+    "uri": {
+      "@id": "prov:atLocation",
+      "@type": "@id"
+    },
+    "provenanceUri": {
+      "@id": "slsa:provenanceUri",
+      "@type": "@id"
+    },
+    "binarySha256": "spdx:sha256",
+    "binarySize": "vaieg:binarySize",
+    "metadata": "vaieg:metadata",
+    "metadataSha256": "vaieg:metadataSha256",
+    "provenanceSha256": "vaieg:provenanceSha256",
+    "upstreamLeafHash": "vaieg:upstreamLeafHash",
+    "envId": "vaieg:envId",
+    "validTime": "vaieg:validTime",
+    "leafIndex": "vaieg:leafIndex",
+    "leafHash": "vaieg:leafHash",
+    "proofPath": "vaieg:proofPath"
+  },
+  "@id": "urn:vaieg:bundle:alplab-vaieg-multiforge-20261205-0cc075:epoch-20261205",
+  "@type": [
+    "prov:Bundle",
+    "vaieg:TieredMerkleAttestationBundle"
+  ],
+  "chainId": "alplab-vaieg-multiforge-20261205-0cc075",
+  "createdAt": "2026-12-05T17:30:13.132Z",
+  "verificationMethod": {
+    "id": "did:web:alplab.dev#vaieg-edge-guard-ed25519-0cc075",
+    "type": "Ed25519VerificationKey2020",
+    "publicKeyHex": "7d4475a85bbe12c4112d44f5f62e7e4f4e6d7a806236b6ab4f86cf8c9d9ac799",
+    "publicKeyJwk": {
+      "crv": "Ed25519",
+      "kty": "OKP",
+      "x": "fUR1qFu-EsQRLUT19i5-T05teoBiNrarT4bPjJ2ax5k"
+    }
+  },
+  "signedTierRoots": {
+    "TIER1_SOURCE_REPO": {
+      "@type": "vaieg:SignedTierRootEnvelope",
+      "chainId": "alplab-vaieg-multiforge-20261205-0cc075",
+      "epoch": 20261205,
+      "leafCount": 20,
+      "merkleRoot": "efb953e926f8a181303c0f61c640e73834ce3851ffb48972aa1a0f14618b6728",
+      "nonce": "alplab-vaieg-multiforge-20261205-0cc075:tier1:e20261205",
+      "platformCounts": {
+        "arxiv": 5,
+        "github": 5,
+        "gitlab": 5,
+        "zenodo": 5
+      },
+      "signatureHex": "a0a5d7eb8494c0270db61d92c4f4b30f950e9d7a5663fe4debd7487db38ebc557e3942daab9e6a4c244b024512043db8381b223bbbd3a10f486ec535d524b904",
+      "signerId": "did:web:alplab.dev#vaieg-edge-guard-ed25519-0cc075",
+      "tier": "TIER1_SOURCE_REPO",
+      "tierCode": 65
+    },
+    "TIER2_BUILD_ARTIFACT": {
+      "@type": "vaieg:SignedTierRootEnvelope",
+      "chainId": "alplab-vaieg-multiforge-20261205-0cc075",
+      "epoch": 20261205,
+      "leafCount": 20,
+      "merkleRoot": "538fbe8cfd5e559c0d16ccf890cb5f3f0cb58a7494d700440585ed95803dc13e",
+      "nonce": "alplab-vaieg-multiforge-20261205-0cc075:tier2:e20261205",
+      "platformCounts": {
+        "arxiv": 5,
+        "github": 5,
+        "gitlab": 5,
+        "zenodo": 5
+      },
+      "signatureHex": "f227dd4df8c7c019d47ec1ae24010591389b1f6f2b0f55eaa10a7e86e7f8ee39db22130ea06e7645f95b290fc78013eaa5f1e9ce5612d2859bd0d33ad4ff7205",
+      "signerId": "did:web:alplab.dev#vaieg-edge-guard-ed25519-0cc075",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "tierCode": 66
+    },
+    "TIER3_PUBLISHED_PACKAGE": {
+      "@type": "vaieg:SignedTierRootEnvelope",
+      "chainId": "alplab-vaieg-multiforge-20261205-0cc075",
+      "epoch": 20261205,
+      "leafCount": 20,
+      "merkleRoot": "3d798f7c6e55c21cabb9edbf35f8fe01e8db279c2e885ca0b8014f4990261148",
+      "nonce": "alplab-vaieg-multiforge-20261205-0cc075:tier3:e20261205",
+      "platformCounts": {
+        "arxiv": 5,
+        "github": 5,
+        "gitlab": 5,
+        "zenodo": 5
+      },
+      "signatureHex": "c6cef853df9f1ec5bc4e654841faf8f63c2a4c5401023f65af52a567e1c4a0b02d487d859479d31ac6e1216066a98dfc1b5aaa201a0b55ead78e2fe11c974305",
+      "signerId": "did:web:alplab.dev#vaieg-edge-guard-ed25519-0cc075",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "tierCode": 67
+    }
+  },
+  "signedSuperRoot": {
+    "@type": "vaieg:SignedSuperRootEnvelope",
+    "chainId": "alplab-vaieg-multiforge-20261205-0cc075",
+    "epoch": 20261205,
+    "nonce": "alplab-vaieg-multiforge-20261205-0cc075:super:e20261205",
+    "signatureHex": "a3abff1bb246932dabe3d6e145634d1e808ef06aa44e0f4cc6c522cf6105d3faa72b647dc91ddaf651b5694f600fd2af02bc8cbd85628d9c9887cb4cfdea8a02",
+    "signerId": "did:web:alplab.dev#vaieg-edge-guard-ed25519-0cc075",
+    "superRoot": "b6e33bed7a1ee92285156a6e2c0ba43e26316d1b6b1e7fa2fa6bd55af883ff56",
+    "tier1Root": "efb953e926f8a181303c0f61c640e73834ce3851ffb48972aa1a0f14618b6728",
+    "tier2Root": "538fbe8cfd5e559c0d16ccf890cb5f3f0cb58a7494d700440585ed95803dc13e",
+    "tier3Root": "3d798f7c6e55c21cabb9edbf35f8fe01e8db279c2e885ca0b8014f4990261148",
+    "totalLeaves": 60
+  },
+  "multiproofs": {
+    "TIER1_SOURCE_REPO": {
+      "@type": "vaieg:TierMultiproof",
+      "independentSiblingCount": 20,
+      "indices": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "leafCount": 20,
+      "multiproofSiblingCount": 9,
+      "savedSiblingHashes": 11,
+      "siblingHashesHex": [
+        "27fccad467fbd380a62f7dc2515e35cfc6b9380f9fb144bdd578b4c76f795a13",
+        "981f7c9a29255f13204403194a188a26878d60a7dc0b377de6974aba450db283",
+        "7f96275dde5c8e15fda8f1c218364b3aac2e5c11c11647b88d45387720c05192",
+        "5c68e3bc31b3ae552be7ab6ac930c488d897ff07963380dee35753e6f8c8476f",
+        "3fd045620d8ba2992bee1650bac18aeb986792f8268678ec9a9fe930e82b3bbc",
+        "7abd129d49011fd6692f077724a29e9c011623f9c62295260719b0decb9404b0",
+        "6c844ef8510bc6f97e204f4e44ea3c1d0afe566bca531447a12a579dadfbdfc8",
+        "cb76ac849d2857bf26ba48f7f63c408dd627e0bcbd9578c4045618f2c3fac2b7",
+        "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+      ],
+      "tier": "TIER1_SOURCE_REPO"
+    },
+    "TIER2_BUILD_ARTIFACT": {
+      "@type": "vaieg:TierMultiproof",
+      "independentSiblingCount": 20,
+      "indices": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "leafCount": 20,
+      "multiproofSiblingCount": 9,
+      "savedSiblingHashes": 11,
+      "siblingHashesHex": [
+        "ea66464f75054bf8f666b8514d378ccff9bb300555e1531b9660a0e3b284fcaa",
+        "3cdd9809d729653178b7b9e18513e8b47fda3c20ca1687b408ee8c1fb81f14f4",
+        "3186ac5eb393c306a2db7da15cbbe1e0e45f93a5009bdb710a71f50439b46187",
+        "e34d4fcb9c328a027bdc586b2b738821239678b70de9f0b8b7fed1d27247f615",
+        "f522711fe452a690c2e0e0e6f97d79fa163b86692d2d030efa96444e35ec6957",
+        "e49f495c47201d871ed5af2e7238c9c2b6f21c41a7b08b0af73ef2b089d3792c",
+        "69ae2ceae0c9ac58eed19a4e72077a94c64ec91ec7ea7c842895c14f72ead29b",
+        "be4afd1547c775824fb5838259609945dc991c4f46bb725a630f17936bae1094",
+        "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+      ],
+      "tier": "TIER2_BUILD_ARTIFACT"
+    },
+    "TIER3_PUBLISHED_PACKAGE": {
+      "@type": "vaieg:TierMultiproof",
+      "independentSiblingCount": 20,
+      "indices": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "leafCount": 20,
+      "multiproofSiblingCount": 9,
+      "savedSiblingHashes": 11,
+      "siblingHashesHex": [
+        "23dbda041e4532a32c567b358d12f75c5aa4edb24fe71d12a85da7c8adae6394",
+        "3ca7cce23600294c0796450d8efa6e4ec669f13c29579543e8a0a388d24fc50c",
+        "c269c024a323eaf8dde6511a8a4b3414b23fa83ced1237c24f9c494736812b87",
+        "e6c77a079dcf0943edabeb40c4a484dfcc2fcfbda3916b01cb58370f81f38421",
+        "f112ab8d20e590d16cf163fe94f8bc44a2dc33c1995d08d612e733251a7d69f9",
+        "00758dc69c7095f12dc9b2ffa658eb73638b53cf2764815fad7e45f20be7f504",
+        "8b6bde609fc61aa85dea8493af89295248d6f6eba88b50ac270e6aaba76ccd81",
+        "ffa399ef9c3f6618eeb983976940e82b9db2e7a944189c8ed78914ae255a8ef4",
+        "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+      ],
+      "tier": "TIER3_PUBLISHED_PACKAGE"
+    }
+  },
+  "artifacts": [
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gh-cosign-v2.6.6-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v2.6.6-src",
+      "binarySha256": "240fe46edf786daaa1654f51d2e9749920ba1b6f9b76a91c8021bff11d8e4d21",
+      "binarySize": 944109,
+      "envId": 101,
+      "leafHash": "e327d6cedc1e6afde7364e4f91f8f6e277ab57c4749dad27f05750ed9ad133d6",
+      "leafIndex": 0,
+      "metadata": {
+        "commitSha": "75f97a8b8b2e018b75b53bf7ecfa1afce63a0213",
+        "forge": "github",
+        "repo": "sigstore/cosign",
+        "role": "source_tarball",
+        "tag": "v2.6.6",
+        "treeSha": "1ff717ed5af5bcc263e44b59357ad0b4cdc55e22",
+        "verifiedCommit": true
+      },
+      "metadataSha256": "643a9e41e31b2536e0adcd7725cd96d3fc459c17053aa28c0bb906cc1a823163",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "27fccad467fbd380a62f7dc2515e35cfc6b9380f9fb144bdd578b4c76f795a13"
+        },
+        {
+          "side": "right",
+          "hashHex": "981f7c9a29255f13204403194a188a26878d60a7dc0b377de6974aba450db283"
+        },
+        {
+          "side": "right",
+          "hashHex": "965d0f3e4a0b62e3233cbd92da780cd9991a89a287fc465c9a4c22b3a04a43e5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "e8c6bffffa75a1b8891a2bb9e94c9bc900fbdcef6ebd40e50d15e6c58fe8a808",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/commits/v2.6.6",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://codeload.github.com/sigstore/cosign/tar.gz/refs/tags/v2.6.6",
+      "validTime": "2026-12-03T15:13:43Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gh-cosign-v3.1.6-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.6-src",
+      "binarySha256": "ca0b3030158ab97ba6927c75f0586c3d2449651e95015890351174f6753da88d",
+      "binarySize": 987298,
+      "envId": 101,
+      "leafHash": "27fccad467fbd380a62f7dc2515e35cfc6b9380f9fb144bdd578b4c76f795a13",
+      "leafIndex": 1,
+      "metadata": {
+        "commitSha": "252f10a80ba871152a12e5ee324ad1e02c85d079",
+        "forge": "github",
+        "repo": "sigstore/cosign",
+        "role": "source_tarball",
+        "tag": "v3.1.6",
+        "treeSha": "077de8e2ed718c86ce9b4b7a679e81e1857f3116",
+        "verifiedCommit": true
+      },
+      "metadataSha256": "c68ce7fd216e215f981d5652ab3a925dbf99b3c528cf92004a49de9967f3d9ef",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "e327d6cedc1e6afde7364e4f91f8f6e277ab57c4749dad27f05750ed9ad133d6"
+        },
+        {
+          "side": "right",
+          "hashHex": "981f7c9a29255f13204403194a188a26878d60a7dc0b377de6974aba450db283"
+        },
+        {
+          "side": "right",
+          "hashHex": "965d0f3e4a0b62e3233cbd92da780cd9991a89a287fc465c9a4c22b3a04a43e5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "f5bcddfe75e80682222ccb7d136a29951c0b45bc3839d61d3c77980b8da6e0a6",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/commits/v3.1.6",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://codeload.github.com/sigstore/cosign/tar.gz/refs/tags/v3.1.6",
+      "validTime": "2026-11-25T22:06:06Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gh-cosign-v3.1.5-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.5-src",
+      "binarySha256": "eab9e35839fd50dd17d128b6c22cb0cf12e6f1e782fe598a321f7dbc467585ce",
+      "binarySize": 983477,
+      "envId": 101,
+      "leafHash": "f2678c018e082423cb38733b9fd258160a2f0c8ae664303bab546e53cc960eba",
+      "leafIndex": 2,
+      "metadata": {
+        "commitSha": "e5a0818ca5729481095773409e9c1b60cc278e8d",
+        "forge": "github",
+        "repo": "sigstore/cosign",
+        "role": "source_tarball",
+        "tag": "v3.1.5",
+        "treeSha": "11c8aaafb4877cc4e3dfff13cdf79e2b6ca4565a",
+        "verifiedCommit": true
+      },
+      "metadataSha256": "281db2b45c73bd0c284937b79c4c3585cb83dd6e1226f2e33807344b3f44188c",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "480f70221d512200efd6da44f677fde0ee81b2d634b6ce087d4fd9a033457f3c"
+        },
+        {
+          "side": "left",
+          "hashHex": "ea177c221d1bf49ac911a579207d2815fc920db218f65cc1684b71db51baca02"
+        },
+        {
+          "side": "right",
+          "hashHex": "965d0f3e4a0b62e3233cbd92da780cd9991a89a287fc465c9a4c22b3a04a43e5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "c4fd4d5462de4b63e3956274a76598bf6c6cac05e6a62a955648f46e6e9e00fd",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/commits/v3.1.5",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://codeload.github.com/sigstore/cosign/tar.gz/refs/tags/v3.1.5",
+      "validTime": "2026-11-24T15:47:22Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gh-cosign-v3.1.4-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.4-src",
+      "binarySha256": "438339dec811a8352837bc140ca0e987c12e6b6403d4da7ce12cd226fee6c800",
+      "binarySize": 983019,
+      "envId": 101,
+      "leafHash": "480f70221d512200efd6da44f677fde0ee81b2d634b6ce087d4fd9a033457f3c",
+      "leafIndex": 3,
+      "metadata": {
+        "commitSha": "0e48502cf5ef34e2e60bbd3617aa19945712f705",
+        "forge": "github",
+        "repo": "sigstore/cosign",
+        "role": "source_tarball",
+        "tag": "v3.1.4",
+        "treeSha": "d910ab5f10810b7994f3a377fc05ad5a6e35db6a",
+        "verifiedCommit": true
+      },
+      "metadataSha256": "a46c4dfdc754dd16c88fdcc486326a5cfc8a63632912f72177901f04a9cbb4fa",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "f2678c018e082423cb38733b9fd258160a2f0c8ae664303bab546e53cc960eba"
+        },
+        {
+          "side": "left",
+          "hashHex": "ea177c221d1bf49ac911a579207d2815fc920db218f65cc1684b71db51baca02"
+        },
+        {
+          "side": "right",
+          "hashHex": "965d0f3e4a0b62e3233cbd92da780cd9991a89a287fc465c9a4c22b3a04a43e5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "6221ce07f1467b5c6451a640739381ce9d28ad9173f40fcd7459ff8db2ba2200",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/commits/v3.1.4",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://codeload.github.com/sigstore/cosign/tar.gz/refs/tags/v3.1.4",
+      "validTime": "2026-10-20T18:27:42Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gh-cosign-v3.1.3-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.3-src",
+      "binarySha256": "ab8fcb8e0b4c0b8d01aefa37790cdd5ad099366b2efb8636b7a0250915b93362",
+      "binarySize": 962331,
+      "envId": 101,
+      "leafHash": "7f96275dde5c8e15fda8f1c218364b3aac2e5c11c11647b88d45387720c05192",
+      "leafIndex": 4,
+      "metadata": {
+        "commitSha": "11926fa5bbbbde47e88fc006b625a17769b743b2",
+        "forge": "github",
+        "repo": "sigstore/cosign",
+        "role": "source_tarball",
+        "tag": "v3.1.3",
+        "treeSha": "ffb2d2076b725abbeff294d5c02897a0da7a5f15",
+        "verifiedCommit": true
+      },
+      "metadataSha256": "90b7c01b3563e48a3b3d5caf0b382a926146c08e2fc8a3794c321c2bf06e3bac",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "9c12cca1d6619716676ca19dedc2f5ba68c713617baa878ffe90e726a3bb9767"
+        },
+        {
+          "side": "right",
+          "hashHex": "5c68e3bc31b3ae552be7ab6ac930c488d897ff07963380dee35753e6f8c8476f"
+        },
+        {
+          "side": "left",
+          "hashHex": "f7b3022e5165a99c6d597ef167a81585c5f541d869c3d5f3a6325ca14ce534fa"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "969ed1a0ae25527b473c1588d6907faf509b3c8e9a7de99ad3fed3f8b469d1f4",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/commits/v3.1.3",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://codeload.github.com/sigstore/cosign/tar.gz/refs/tags/v3.1.3",
+      "validTime": "2026-08-06T01:09:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gl-glab-v1.135.0-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.135.0-src",
+      "binarySha256": "a93aa0b08f1e98c08c0963ac02592c1052a42f0fb60728306853bf33bb2dda36",
+      "binarySize": 18933432,
+      "envId": 102,
+      "leafHash": "9c12cca1d6619716676ca19dedc2f5ba68c713617baa878ffe90e726a3bb9767",
+      "leafIndex": 5,
+      "metadata": {
+        "commitSha": "97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "source_archive_targz",
+        "tag": "v1.135.0"
+      },
+      "metadataSha256": "a99a7785cb8aaecfb5db7df9e953f88d31abc5efd755969c41531ef83cd1cef6",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "7f96275dde5c8e15fda8f1c218364b3aac2e5c11c11647b88d45387720c05192"
+        },
+        {
+          "side": "right",
+          "hashHex": "5c68e3bc31b3ae552be7ab6ac930c488d897ff07963380dee35753e6f8c8476f"
+        },
+        {
+          "side": "left",
+          "hashHex": "f7b3022e5165a99c6d597ef167a81585c5f541d869c3d5f3a6325ca14ce534fa"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "0aafcdca3b3671ecfb46d5b38495c4ec62a27118d2192d0f52753519967a6276",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits/97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/archive.tar.gz?sha=v1.135.0",
+      "validTime": "2026-12-03T04:30:49.347Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gl-glab-v1.134.0-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.134.0-src",
+      "binarySha256": "51e5df713f495f436c3dc87b9674cdc5b96616716376a8fcaf2620440067371e",
+      "binarySize": 18878571,
+      "envId": 102,
+      "leafHash": "36de486b6171333d7c3d69b1875fde4b5b5bf9e89be2d6d98d3b672638a4f2ef",
+      "leafIndex": 6,
+      "metadata": {
+        "commitSha": "589b73a5b7ab21689e28cf26176bd5a4b589df16",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "source_archive_targz",
+        "tag": "v1.134.0"
+      },
+      "metadataSha256": "a2763b47135a1d6a9891ea082acf54e5e2838cb41b0e957585cfce61b78dd1f0",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "235b88435aa444a0f9cf3a72a1fd5355ac765a202a69e803563c088c7b627d85"
+        },
+        {
+          "side": "left",
+          "hashHex": "036a2807bef897c557946e1b1412170885eb020b1ce98b8d0ac4d213004f999b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f7b3022e5165a99c6d597ef167a81585c5f541d869c3d5f3a6325ca14ce534fa"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "fbeeb0f4ce7c0c4f4d06f2f69085e2313e7a3620b584506c352efb572a3c3b22",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits/589b73a5b7ab21689e28cf26176bd5a4b589df16",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/archive.tar.gz?sha=v1.134.0",
+      "validTime": "2026-12-01T12:18:20.800Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gl-glab-v1.133.0-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.133.0-src",
+      "binarySha256": "5d61faf8f3c2fed25223a45f817fdaf2baff68492e7216314d82fbce3bd17862",
+      "binarySize": 18754422,
+      "envId": 102,
+      "leafHash": "235b88435aa444a0f9cf3a72a1fd5355ac765a202a69e803563c088c7b627d85",
+      "leafIndex": 7,
+      "metadata": {
+        "commitSha": "093bdd1b82d84dd066eefc9fac91d382e3128899",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "source_archive_targz",
+        "tag": "v1.133.0"
+      },
+      "metadataSha256": "3dd2dd095cd5585a389aaca07ded199598b459a45bd37a8a980258f0a2190e93",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "36de486b6171333d7c3d69b1875fde4b5b5bf9e89be2d6d98d3b672638a4f2ef"
+        },
+        {
+          "side": "left",
+          "hashHex": "036a2807bef897c557946e1b1412170885eb020b1ce98b8d0ac4d213004f999b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f7b3022e5165a99c6d597ef167a81585c5f541d869c3d5f3a6325ca14ce534fa"
+        },
+        {
+          "side": "right",
+          "hashHex": "3f222e09bb000968dd734ae0235597c65fe2050908452f39a843e96daf78593d"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "555704818ab1c04b75b5df944c4b1b43e153c9ae98b0cc0c2033f686e5f4c0a5",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits/093bdd1b82d84dd066eefc9fac91d382e3128899",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/archive.tar.gz?sha=v1.133.0",
+      "validTime": "2026-11-25T10:20:31.974Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gl-glab-v1.132.0-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.132.0-src",
+      "binarySha256": "dfb8b13a03387feb4f775044290d78d017659726d9b013ae02886a9557627545",
+      "binarySize": 18738048,
+      "envId": 102,
+      "leafHash": "0c57e0f4b13cf66ae8b180223929e5f8ccf37359ac0293dd378f8736c483e018",
+      "leafIndex": 8,
+      "metadata": {
+        "commitSha": "00f5b8fe102e1a07471aadd5a2e44f6ff1befeeb",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "source_archive_targz",
+        "tag": "v1.132.0"
+      },
+      "metadataSha256": "8daeac0a1801a47f0caad0ac11ed9feb6ab540472d9b5638867d224daa0f7a75",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "c1b966b842bff7cb416b71eb8f61365fd5f3ec116e85cc01c1c052f02179055e"
+        },
+        {
+          "side": "right",
+          "hashHex": "44f101a4686b0c4ff329a3b578d65abd42bd13c28c373201c1d3c10e868b8ac8"
+        },
+        {
+          "side": "right",
+          "hashHex": "19b30feaadb1b6f33f51be19349dee86697f4f6e00c3e1bf85cde695fcc8df29"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "f84a55746c83f821db0ae529e56769c13259d55b4202287c70d3d5b7254eb322",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits/00f5b8fe102e1a07471aadd5a2e44f6ff1befeeb",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/archive.tar.gz?sha=v1.132.0",
+      "validTime": "2026-11-24T12:24:17.916Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:gl-glab-v1.131.0-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.131.0-src",
+      "binarySha256": "2385b4640780b96ee15a13964852c2a7e94a3a09273bc45e8679bc9d5a228d63",
+      "binarySize": 18664433,
+      "envId": 102,
+      "leafHash": "c1b966b842bff7cb416b71eb8f61365fd5f3ec116e85cc01c1c052f02179055e",
+      "leafIndex": 9,
+      "metadata": {
+        "commitSha": "206ebab4fc3fa590b720d2885ac890c195c46650",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "source_archive_targz",
+        "tag": "v1.131.0"
+      },
+      "metadataSha256": "079bdff143474aa2b04e1f339ff17f207ddcdd859a4968812832f3eaef76dd0b",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "0c57e0f4b13cf66ae8b180223929e5f8ccf37359ac0293dd378f8736c483e018"
+        },
+        {
+          "side": "right",
+          "hashHex": "44f101a4686b0c4ff329a3b578d65abd42bd13c28c373201c1d3c10e868b8ac8"
+        },
+        {
+          "side": "right",
+          "hashHex": "19b30feaadb1b6f33f51be19349dee86697f4f6e00c3e1bf85cde695fcc8df29"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "968e0ead2f6b2364cf515bf9d68fce543de6c70b165a66a6f0b68ac752791269",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits/206ebab4fc3fa590b720d2885ac890c195c46650",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/archive.tar.gz?sha=v1.131.0",
+      "validTime": "2026-11-17T12:17:04.280Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:zenodo-24868601-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868601-src",
+      "binarySha256": "97505d9694f7f84dc574e746e419e9595d79c89c426db6cfcc2fdc2e878970d0",
+      "binarySize": 20221,
+      "envId": 103,
+      "leafHash": "c9668bb54c17e05a54ba2125b09a55e08084d05f6af1251f8bfaa95708350164",
+      "leafIndex": 10,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868601",
+        "forge": "zenodo",
+        "recordId": "24868601",
+        "relatedUpstream": "https://github.com/nivaca/py-pdftools/tree/v1.51.0",
+        "role": "source_repo_snapshot",
+        "title": "py-pdftools"
+      },
+      "metadataSha256": "c282ee989b82c01e1c1068a6a2f0769666496fce06d552dceb236d9dfbdc2b13",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "7abd129d49011fd6692f077724a29e9c011623f9c62295260719b0decb9404b0"
+        },
+        {
+          "side": "left",
+          "hashHex": "3fd045620d8ba2992bee1650bac18aeb986792f8268678ec9a9fe930e82b3bbc"
+        },
+        {
+          "side": "right",
+          "hashHex": "19b30feaadb1b6f33f51be19349dee86697f4f6e00c3e1bf85cde695fcc8df29"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "6d65fc222eae1ba820ac78dd22a8be248b5fd1587a244bc9f64bad7f8a3603bc",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868601",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://api.github.com/repos/nivaca/py-pdftools/commits/v1.51.0",
+      "validTime": "2026-12-05T17:19:51.691752+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:zenodo-24851303-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24851303-src",
+      "binarySha256": "c64a14c143b09a8c948c885864972db8512a1dae1ac217481df1f1369cbfa299",
+      "binarySize": 8242,
+      "envId": 103,
+      "leafHash": "7abd129d49011fd6692f077724a29e9c011623f9c62295260719b0decb9404b0",
+      "leafIndex": 11,
+      "metadata": {
+        "doi": "10.5281/zenodo.24851303",
+        "forge": "zenodo",
+        "recordId": "24851303",
+        "relatedUpstream": "zenodo-native",
+        "role": "source_repo_snapshot",
+        "title": "InstaData: ferramentas para pesquisa científica no Instagram"
+      },
+      "metadataSha256": "d9c6a6e12bcaa82f8dd32d89b1957a21e6515985a6669b28398bddbd165c88d4",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "c9668bb54c17e05a54ba2125b09a55e08084d05f6af1251f8bfaa95708350164"
+        },
+        {
+          "side": "left",
+          "hashHex": "3fd045620d8ba2992bee1650bac18aeb986792f8268678ec9a9fe930e82b3bbc"
+        },
+        {
+          "side": "right",
+          "hashHex": "19b30feaadb1b6f33f51be19349dee86697f4f6e00c3e1bf85cde695fcc8df29"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "6e57d6b94e557622ab3c9e725791ccd974cb683b6b871a5459082b0915cb4dba",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24851303",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://zenodo.org/api/records/24851303",
+      "validTime": "2026-12-05T17:13:42.951286+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:zenodo-24868420-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868420-src",
+      "binarySha256": "10793fa459092872b5ae7702319503ed5e59e1a0f656a68be0af1a56de882821",
+      "binarySize": 7361,
+      "envId": 103,
+      "leafHash": "0c8f0d02124b95e73a74360861362ceb9375fa876b638bf019f6837943b44274",
+      "leafIndex": 12,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868420",
+        "forge": "zenodo",
+        "recordId": "24868420",
+        "relatedUpstream": "https://github.com/MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025/tree/CalCOFI_v1.0",
+        "role": "source_repo_snapshot",
+        "title": "MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025: CalCOFI_v1.0"
+      },
+      "metadataSha256": "ed344776c286a7448d936a4ba46284fe0dd793500b8215cbae702a71d06c57b4",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "a2e5caf8fb47c46fd3197ee3d299b22a02e3ad6050d2a0694d62a7f6a534398e"
+        },
+        {
+          "side": "right",
+          "hashHex": "cc64de8f68496d93f4a33334407cae96a97cebeb5318c696e28872ac6b33ae48"
+        },
+        {
+          "side": "left",
+          "hashHex": "3226bb36daad0fb150771026e71e0ed6f5b8398ff9949451bc5a92a9c1f3647b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "5268378f9814a07d92b99163c6f64f65dc28affa788fb555cd4996fd23cfc852",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868420",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://api.github.com/repos/MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025/commits/CalCOFI_v1.0",
+      "validTime": "2026-12-05T17:10:02.179396+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:zenodo-24868309-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868309-src",
+      "binarySha256": "b839dbecab4ffde9a42c7407d260afa9854ea5aa3c360739d6e20d53853cf96f",
+      "binarySize": 9771,
+      "envId": 103,
+      "leafHash": "a2e5caf8fb47c46fd3197ee3d299b22a02e3ad6050d2a0694d62a7f6a534398e",
+      "leafIndex": 13,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868309",
+        "forge": "zenodo",
+        "recordId": "24868309",
+        "relatedUpstream": "https://github.com/gammasim/obdeect/tree/v0.13.1",
+        "role": "source_repo_snapshot",
+        "title": "obdeect: Photon streams, atmospheric propagation, light sources and ray tracing for imaging atmospheric Cherenkov telesc"
+      },
+      "metadataSha256": "f03426234a16ffb0af6ad6e21bcf0ccc34fe0455feb4d420c2aefa3f0abcd074",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "0c8f0d02124b95e73a74360861362ceb9375fa876b638bf019f6837943b44274"
+        },
+        {
+          "side": "right",
+          "hashHex": "cc64de8f68496d93f4a33334407cae96a97cebeb5318c696e28872ac6b33ae48"
+        },
+        {
+          "side": "left",
+          "hashHex": "3226bb36daad0fb150771026e71e0ed6f5b8398ff9949451bc5a92a9c1f3647b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "687bc5e3e1d2ccd0cc88555e0bd957daaf7104042c9f897ed90778a1ca83812b",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868309",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://api.github.com/repos/gammasim/obdeect/commits/v0.13.1",
+      "validTime": "2026-12-05T17:03:21.683041+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:zenodo-24868225-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868225-src",
+      "binarySha256": "d9b9cfc551e96795da24ef7db6986561b47e28043eded562e58704585e0253f6",
+      "binarySize": 34673,
+      "envId": 103,
+      "leafHash": "cb76ac849d2857bf26ba48f7f63c408dd627e0bcbd9578c4045618f2c3fac2b7",
+      "leafIndex": 14,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868225",
+        "forge": "zenodo",
+        "recordId": "24868225",
+        "relatedUpstream": "https://github.com/JuliaQUBO/QUBOLib.jl/tree/v0.2.10",
+        "role": "source_repo_snapshot",
+        "title": "QUBOLib.jl"
+      },
+      "metadataSha256": "87a998d458fb502cc248bedd097fe5ba1e423f9e56aefa97ca7d97b50a631464",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "e9d57d3660a63a1dae709917b805004fa421a0fd5b74982a237dc851f601cdef"
+        },
+        {
+          "side": "left",
+          "hashHex": "6c844ef8510bc6f97e204f4e44ea3c1d0afe566bca531447a12a579dadfbdfc8"
+        },
+        {
+          "side": "left",
+          "hashHex": "3226bb36daad0fb150771026e71e0ed6f5b8398ff9949451bc5a92a9c1f3647b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "86b66575e2eab0169dbec20a23a741b4828ee92360997a26a81f40418ee39694",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868225",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://api.github.com/repos/JuliaQUBO/QUBOLib.jl/commits/v0.2.10",
+      "validTime": "2026-12-05T16:59:19.232532+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:arxiv-2612.06234v1-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06234v1-src",
+      "binarySha256": "8438c66c35513c842b6fedc471cc097256c59b69cd7e034aa46a0aa82da85ad0",
+      "binarySize": 78691,
+      "envId": 104,
+      "leafHash": "e9d57d3660a63a1dae709917b805004fa421a0fd5b74982a237dc851f601cdef",
+      "leafIndex": 15,
+      "metadata": {
+        "arxivId": "2612.06234v1",
+        "contentType": "application/gzip",
+        "forge": "arxiv",
+        "primaryCategory": "cs.CR",
+        "role": "eprint_source_bundle",
+        "title": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking"
+      },
+      "metadataSha256": "215b1b2b6ab3ef19c9e2d015f22584a30493e54297c2941aae6fe1c8d2f19629",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "cb76ac849d2857bf26ba48f7f63c408dd627e0bcbd9578c4045618f2c3fac2b7"
+        },
+        {
+          "side": "left",
+          "hashHex": "6c844ef8510bc6f97e204f4e44ea3c1d0afe566bca531447a12a579dadfbdfc8"
+        },
+        {
+          "side": "left",
+          "hashHex": "3226bb36daad0fb150771026e71e0ed6f5b8398ff9949451bc5a92a9c1f3647b"
+        },
+        {
+          "side": "left",
+          "hashHex": "f1e9e3587dea4cd7a31cfcd98edfc13c294bd37a3f232e47c4cc12b6bce32129"
+        },
+        {
+          "side": "right",
+          "hashHex": "ec0e592ccb286fc6d61e77f51175dfa489e85ece3029f2597c532fbce921a46f"
+        }
+      ],
+      "provenanceSha256": "3d4cc112c4a898a7dee542339b94411465ff34e752605c7842668145dc6b7bfb",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06234v1",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://arxiv.org/e-print/2612.06234v1",
+      "validTime": "2026-12-03T18:34:58Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:arxiv-2612.06198v1-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06198v1-src",
+      "binarySha256": "f91073327a18ebeef90abdcfdc84d6cca808355fd228b67581c9c8e04fb77c1e",
+      "binarySize": 48825,
+      "envId": 104,
+      "leafHash": "b03da3c64884daa79f57b85e343b28a736ec6d9191217ad82cfe22125042b829",
+      "leafIndex": 16,
+      "metadata": {
+        "arxivId": "2612.06198v1",
+        "contentType": "application/gzip",
+        "forge": "arxiv",
+        "primaryCategory": "cs.CR",
+        "role": "eprint_source_bundle",
+        "title": "Impossibility of PKE from Quantum Random Oracles via a Strong Aaronson-Ambainis Simulation Theorem"
+      },
+      "metadataSha256": "49d91f107fe718f3ea8ff2aaae627ac84df4b0621bf16446912c0e4b7028e940",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "e597d21398ba7cf08e64fdfc6ae50a9a26645612f68b8b28a73632bcd4126823"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ac057e1a15a213a4d3fe01acc301bc3d526b1edfae3d7a5d6269f5a9ea9b69e"
+        },
+        {
+          "side": "left",
+          "hashHex": "cc77673a7be530398982be60cddee642de97c63ac22edb9ccf908260946bc9c9"
+        }
+      ],
+      "provenanceSha256": "d6cec8c622c62045f30c591a61468dda1bd7603ad9887ab9c4bd5c142869fad6",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06198v1",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://arxiv.org/e-print/2612.06198v1",
+      "validTime": "2026-12-03T18:16:50Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:arxiv-2612.06137v1-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06137v1-src",
+      "binarySha256": "125618178d8cebd5d653513fd64d54a7e6201abcd683f4ee991805cbb528cebc",
+      "binarySize": 3371656,
+      "envId": 104,
+      "leafHash": "e597d21398ba7cf08e64fdfc6ae50a9a26645612f68b8b28a73632bcd4126823",
+      "leafIndex": 17,
+      "metadata": {
+        "arxivId": "2612.06137v1",
+        "contentType": "application/gzip",
+        "forge": "arxiv",
+        "primaryCategory": "cs.CR",
+        "role": "eprint_source_bundle",
+        "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents"
+      },
+      "metadataSha256": "a074550c91e4fefde1e343fbd917fc9de947590dfe02de33d9793bff7e65a00d",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "b03da3c64884daa79f57b85e343b28a736ec6d9191217ad82cfe22125042b829"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ac057e1a15a213a4d3fe01acc301bc3d526b1edfae3d7a5d6269f5a9ea9b69e"
+        },
+        {
+          "side": "left",
+          "hashHex": "cc77673a7be530398982be60cddee642de97c63ac22edb9ccf908260946bc9c9"
+        }
+      ],
+      "provenanceSha256": "4c7723ff2046950d81ad25995829d05fadcc31d342820234aae1fd8c0e69ae50",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06137v1",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://arxiv.org/e-print/2612.06137v1",
+      "validTime": "2026-12-03T17:38:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:arxiv-2612.06132v1-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06132v1-src",
+      "binarySha256": "0a413910cae67f6c677865c490f40cc16443b5c442a43825f75f571f15a2ede6",
+      "binarySize": 1774555,
+      "envId": 104,
+      "leafHash": "0f33d29ba0d0a919a4dd40be676d602109d5017d4cc0e87029b23eb2eb36923a",
+      "leafIndex": 18,
+      "metadata": {
+        "arxivId": "2612.06132v1",
+        "contentType": "application/gzip",
+        "forge": "arxiv",
+        "primaryCategory": "cs.CR",
+        "role": "eprint_source_bundle",
+        "title": "Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs"
+      },
+      "metadataSha256": "8730647ae5c84d86a7d7c23605c9ee651dcd2ebd42064555ad078f4ad66b429d",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "611fd032efac9d10353efda4b44651b98d8a1fc511a17d7f7bf39c1b9f8342e2"
+        },
+        {
+          "side": "left",
+          "hashHex": "de22178bcd5043da04175b0c360b0a89c897c0bb1ed4ef25ec0b5d88c8ec0310"
+        },
+        {
+          "side": "left",
+          "hashHex": "cc77673a7be530398982be60cddee642de97c63ac22edb9ccf908260946bc9c9"
+        }
+      ],
+      "provenanceSha256": "9349735467964c7470e9a3c9395c7094ab29aa49b8670d3a4d05df8bea1265a3",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06132v1",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://arxiv.org/e-print/2612.06132v1",
+      "validTime": "2026-12-03T17:35:11Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier1_source_repo:arxiv-2612.06106v1-src",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06106v1-src",
+      "binarySha256": "aa4e3807f3c2e4d8f3d831a98c0c69216c636689687eff7f24dc7e7b41e3d826",
+      "binarySize": 259808,
+      "envId": 104,
+      "leafHash": "611fd032efac9d10353efda4b44651b98d8a1fc511a17d7f7bf39c1b9f8342e2",
+      "leafIndex": 19,
+      "metadata": {
+        "arxivId": "2612.06106v1",
+        "contentType": "application/gzip",
+        "forge": "arxiv",
+        "primaryCategory": "cs.CR",
+        "role": "eprint_source_bundle",
+        "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?"
+      },
+      "metadataSha256": "839aa4285e8e6ed82bf0aec15d64b1579555e49a013ff702594f913c6dd62ada",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "0f33d29ba0d0a919a4dd40be676d602109d5017d4cc0e87029b23eb2eb36923a"
+        },
+        {
+          "side": "left",
+          "hashHex": "de22178bcd5043da04175b0c360b0a89c897c0bb1ed4ef25ec0b5d88c8ec0310"
+        },
+        {
+          "side": "left",
+          "hashHex": "cc77673a7be530398982be60cddee642de97c63ac22edb9ccf908260946bc9c9"
+        }
+      ],
+      "provenanceSha256": "975293b09ec32b6e7c06f6c1332f9158d9040f1ff11f35a9c2e0c76fca6e7b3b",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06106v1",
+      "tier": "TIER1_SOURCE_REPO",
+      "upstreamLeafHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uri": "https://arxiv.org/e-print/2612.06106v1",
+      "validTime": "2026-12-03T17:23:41Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gh-cosign-v2.6.6-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v2.6.6-build",
+      "binarySha256": "880a4fc297a10092212803e3473e0506f5e986aa742dc259e83114073ce5000d",
+      "binarySize": 1444,
+      "envId": 201,
+      "leafHash": "9921c0f165d2d9b270f6b7534ea60f6418b74eba31417a60e370a81dbbe9a8c5",
+      "leafIndex": 0,
+      "metadata": {
+        "assetId": 827644223,
+        "assetName": "cosign-2.6.6-1.aarch64.rpm-keyless.pem",
+        "commitSha": "75f97a8b8b2e018b75b53bf7ecfa1afce63a0213",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "provenanceAssetName": "cosign-2.6.6-1.aarch64.rpm-keyless.sig",
+        "repo": "sigstore/cosign",
+        "role": "build_artifact",
+        "tag": "v2.6.6"
+      },
+      "metadataSha256": "d74a08fc99c9acfc71ac22025f01ef89ce49fdac8663fa0fedf678c6b2597826",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "ea66464f75054bf8f666b8514d378ccff9bb300555e1531b9660a0e3b284fcaa"
+        },
+        {
+          "side": "right",
+          "hashHex": "3cdd9809d729653178b7b9e18513e8b47fda3c20ca1687b408ee8c1fb81f14f4"
+        },
+        {
+          "side": "right",
+          "hashHex": "a92717d03091765002f90f8983e32cdc6913ab2252e101f1838f04f6b5de534f"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "b6d7ed5fe0bdf772136f3af896e655f8e62d024892f7f531cd769712dd640a00",
+      "provenanceUri": "https://github.com/sigstore/cosign/releases/download/v2.6.6/cosign-2.6.6-1.aarch64.rpm-keyless.sig",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "e327d6cedc1e6afde7364e4f91f8f6e277ab57c4749dad27f05750ed9ad133d6",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v2.6.6/cosign-2.6.6-1.aarch64.rpm-keyless.pem",
+      "validTime": "2026-12-03T15:13:43Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gh-cosign-v3.1.6-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.6-build",
+      "binarySha256": "b49a1a585b46c225a951e4138da2a233cdd2396867b5aeaa13f6405e7968281d",
+      "binarySize": 3908,
+      "envId": 201,
+      "leafHash": "ea66464f75054bf8f666b8514d378ccff9bb300555e1531b9660a0e3b284fcaa",
+      "leafIndex": 1,
+      "metadata": {
+        "assetId": 793289532,
+        "assetName": "cosign_checksums.txt",
+        "commitSha": "252f10a80ba871152a12e5ee324ad1e02c85d079",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "provenanceAssetName": "cosign-3.1.6-1.aarch64.rpm.sigstore.json",
+        "repo": "sigstore/cosign",
+        "role": "build_artifact",
+        "tag": "v3.1.6"
+      },
+      "metadataSha256": "0dad64b0018351376aeeb03b1215abfc171f5bd5a1162de9ceb9aac63161d7c9",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "9921c0f165d2d9b270f6b7534ea60f6418b74eba31417a60e370a81dbbe9a8c5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3cdd9809d729653178b7b9e18513e8b47fda3c20ca1687b408ee8c1fb81f14f4"
+        },
+        {
+          "side": "right",
+          "hashHex": "a92717d03091765002f90f8983e32cdc6913ab2252e101f1838f04f6b5de534f"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "51ed6ce221af7589a242f3148002dd0a674a46196f1c7b92c08b25111e8cdcf8",
+      "provenanceUri": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-3.1.6-1.aarch64.rpm.sigstore.json",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "27fccad467fbd380a62f7dc2515e35cfc6b9380f9fb144bdd578b4c76f795a13",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign_checksums.txt",
+      "validTime": "2026-11-25T22:06:06Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gh-cosign-v3.1.5-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.5-build",
+      "binarySha256": "7f7a577e2c458185810c469936e75c9da48921f5a48d573ba15dba3a0d83788b",
+      "binarySize": 3908,
+      "envId": 201,
+      "leafHash": "028422330294bf5479b05a07fbea377b7bc79705234754e38be400cd6083d8e2",
+      "leafIndex": 2,
+      "metadata": {
+        "assetId": 787769345,
+        "assetName": "cosign_checksums.txt",
+        "commitSha": "e5a0818ca5729481095773409e9c1b60cc278e8d",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "provenanceAssetName": "cosign-3.1.5-1.aarch64.rpm.sigstore.json",
+        "repo": "sigstore/cosign",
+        "role": "build_artifact",
+        "tag": "v3.1.5"
+      },
+      "metadataSha256": "285b535d262b383216b8d57bfe2a8507125702143846d298869dce3e8657025e",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "b1ed126acc289560b64f20c6552ef9caee5e371c499d9ea0553aa7879676c406"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a31964569efa732a83ea35ea5a1531ce763e613271a5988a776044ee729784d"
+        },
+        {
+          "side": "right",
+          "hashHex": "a92717d03091765002f90f8983e32cdc6913ab2252e101f1838f04f6b5de534f"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "d5436eae98aee3fe39cbff42f14b0c80892316d2392bbabf86ac04889be2f781",
+      "provenanceUri": "https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign-3.1.5-1.aarch64.rpm.sigstore.json",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "f2678c018e082423cb38733b9fd258160a2f0c8ae664303bab546e53cc960eba",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign_checksums.txt",
+      "validTime": "2026-11-24T15:47:22Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gh-cosign-v3.1.4-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.4-build",
+      "binarySha256": "e70e59b328d52949b3a9ae3e0d04721ea8f380c4e91c28197aa91df02afbf4c0",
+      "binarySize": 3906,
+      "envId": 201,
+      "leafHash": "b1ed126acc289560b64f20c6552ef9caee5e371c499d9ea0553aa7879676c406",
+      "leafIndex": 3,
+      "metadata": {
+        "assetId": 660074288,
+        "assetName": "cosign_checksums.txt",
+        "commitSha": "0e48502cf5ef34e2e60bbd3617aa19945712f705",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "provenanceAssetName": "cosign-3.1.4-1.aarch64.rpm.sigstore.json",
+        "repo": "sigstore/cosign",
+        "role": "build_artifact",
+        "tag": "v3.1.4"
+      },
+      "metadataSha256": "2bdd9442e5bd92bfbbcf78d04e6e9b54851aa724ae9547a0e4807c49d65d1ef9",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "028422330294bf5479b05a07fbea377b7bc79705234754e38be400cd6083d8e2"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a31964569efa732a83ea35ea5a1531ce763e613271a5988a776044ee729784d"
+        },
+        {
+          "side": "right",
+          "hashHex": "a92717d03091765002f90f8983e32cdc6913ab2252e101f1838f04f6b5de534f"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "8dd2d5b3c44471b1bd71d5d2be6a673d2771ade096177d1cd033a1566441173d",
+      "provenanceUri": "https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-3.1.4-1.aarch64.rpm.sigstore.json",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "480f70221d512200efd6da44f677fde0ee81b2d634b6ce087d4fd9a033457f3c",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign_checksums.txt",
+      "validTime": "2026-10-20T18:27:42Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gh-cosign-v3.1.3-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.3-build",
+      "binarySha256": "aec2a6f68d307b09ae196e388dc691a146fa8bdba7fcce9ca4ca41b918adfa63",
+      "binarySize": 3906,
+      "envId": 201,
+      "leafHash": "3186ac5eb393c306a2db7da15cbbe1e0e45f93a5009bdb710a71f50439b46187",
+      "leafIndex": 4,
+      "metadata": {
+        "assetId": 503286879,
+        "assetName": "cosign_checksums.txt",
+        "commitSha": "11926fa5bbbbde47e88fc006b625a17769b743b2",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "provenanceAssetName": "cosign-3.1.3-1.aarch64.rpm.sigstore.json",
+        "repo": "sigstore/cosign",
+        "role": "build_artifact",
+        "tag": "v3.1.3"
+      },
+      "metadataSha256": "16e245d095d11b95206c134065be82cd7ac35c880dfabdaaa5f47b4251ff78e0",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "51cca6659ee836367315f16ac1cb0bb17c012dbd3425c7dfe1f6add6d98b400c"
+        },
+        {
+          "side": "right",
+          "hashHex": "e34d4fcb9c328a027bdc586b2b738821239678b70de9f0b8b7fed1d27247f615"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a493a56969270ed4345b9356405b66b28ee5b584c435ee1d5e55a5247c52868"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "14602836ce7f700c0c346f67e3d664ad28ee5d825d20eda45eb18fb3a22e8b8f",
+      "provenanceUri": "https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-3.1.3-1.aarch64.rpm.sigstore.json",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "7f96275dde5c8e15fda8f1c218364b3aac2e5c11c11647b88d45387720c05192",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign_checksums.txt",
+      "validTime": "2026-08-06T01:09:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gl-glab-v1.135.0-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.135.0-build",
+      "binarySha256": "45d86ac243d76370c5c9e0bcd7766e4fe3096b842a871acf0736d94c8a9a6536",
+      "binarySize": 20649379,
+      "envId": 202,
+      "leafHash": "51cca6659ee836367315f16ac1cb0bb17c012dbd3425c7dfe1f6add6d98b400c",
+      "leafIndex": 5,
+      "metadata": {
+        "assetName": "glab_1.135.0_linux_amd64.tar.gz",
+        "checksumsTxtMatched": true,
+        "commitSha": "97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "build_binary_tarball",
+        "tag": "v1.135.0"
+      },
+      "metadataSha256": "a5e2fb38457bfb10f7c06a121a4ee0d5281705ae9ed0f44b80ab304302eb417b",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "3186ac5eb393c306a2db7da15cbbe1e0e45f93a5009bdb710a71f50439b46187"
+        },
+        {
+          "side": "right",
+          "hashHex": "e34d4fcb9c328a027bdc586b2b738821239678b70de9f0b8b7fed1d27247f615"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a493a56969270ed4345b9356405b66b28ee5b584c435ee1d5e55a5247c52868"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "04b6832374935da996ac549c903bc35116d52deaadbd59d57a25c109be728f57",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/checksums%2Etxt",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "9c12cca1d6619716676ca19dedc2f5ba68c713617baa878ffe90e726a3bb9767",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Etar%2Egz",
+      "validTime": "2026-12-03T04:30:49.347Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gl-glab-v1.134.0-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.134.0-build",
+      "binarySha256": "cf27589ab886285a89666d7e58dbd602ece1b54a0d98d99fad1b6b080aa4fa86",
+      "binarySize": 20600462,
+      "envId": 202,
+      "leafHash": "acd153c3be2e993321feb92bcb5c7572c004d66b0bdf73645689fdabf4dc5ff1",
+      "leafIndex": 6,
+      "metadata": {
+        "assetName": "glab_1.134.0_linux_amd64.tar.gz",
+        "checksumsTxtMatched": true,
+        "commitSha": "589b73a5b7ab21689e28cf26176bd5a4b589df16",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "build_binary_tarball",
+        "tag": "v1.134.0"
+      },
+      "metadataSha256": "2eff2d667c81403ad4fbacf54c5a38e56a7212bdcfd18907160a6bb3bc8dace8",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "97193cca65159fad923b9fd4d84418a53e5b4cf93d03d1128c6457d64b078027"
+        },
+        {
+          "side": "left",
+          "hashHex": "bfe0c65f9d93536ce2d020b61bd4884c2158bed2a206507e6d722fa08104f410"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a493a56969270ed4345b9356405b66b28ee5b584c435ee1d5e55a5247c52868"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "e610022685073ea9f670cc9f9dbaf2fe67533d652cfb7861c53b73dd9417be60",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E134%2E0/checksums%2Etxt",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "36de486b6171333d7c3d69b1875fde4b5b5bf9e89be2d6d98d3b672638a4f2ef",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E134%2E0/glab_1%2E134%2E0_linux_amd64%2Etar%2Egz",
+      "validTime": "2026-12-01T12:18:20.800Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gl-glab-v1.133.0-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.133.0-build",
+      "binarySha256": "b17f858b8d700f1607f8ec02fe092a455da6a8dd18dac3eb6ccb09db1befd4bf",
+      "binarySize": 19936014,
+      "envId": 202,
+      "leafHash": "97193cca65159fad923b9fd4d84418a53e5b4cf93d03d1128c6457d64b078027",
+      "leafIndex": 7,
+      "metadata": {
+        "assetName": "glab_1.133.0_linux_amd64.tar.gz",
+        "checksumsTxtMatched": true,
+        "commitSha": "093bdd1b82d84dd066eefc9fac91d382e3128899",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "build_binary_tarball",
+        "tag": "v1.133.0"
+      },
+      "metadataSha256": "ad15a5f0eb65db754a49675430b833142e2d7b1a51af603257a138358b971360",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "acd153c3be2e993321feb92bcb5c7572c004d66b0bdf73645689fdabf4dc5ff1"
+        },
+        {
+          "side": "left",
+          "hashHex": "bfe0c65f9d93536ce2d020b61bd4884c2158bed2a206507e6d722fa08104f410"
+        },
+        {
+          "side": "left",
+          "hashHex": "5a493a56969270ed4345b9356405b66b28ee5b584c435ee1d5e55a5247c52868"
+        },
+        {
+          "side": "right",
+          "hashHex": "4ed5ccc86cf2d39dc9a8d57b142d62c239125aa7d89b4c80c62b3888d396cd02"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "da3e773b9365a4f6742c6a585051f71fbaabb2db15288711c446e259c4d96af8",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E133%2E0/checksums%2Etxt",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "235b88435aa444a0f9cf3a72a1fd5355ac765a202a69e803563c088c7b627d85",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E133%2E0/glab_1%2E133%2E0_linux_amd64%2Etar%2Egz",
+      "validTime": "2026-11-25T10:20:31.974Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gl-glab-v1.132.0-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.132.0-build",
+      "binarySha256": "24d654844cae9f8f24193219ad481a4ebf01c1dc7340ea4107ee2bedd93f9e53",
+      "binarySize": 19922749,
+      "envId": 202,
+      "leafHash": "cb998538f7e32f5cc2ab26227ad902fd6fc4970f1a6b0e1b444ebdfb0c675bfd",
+      "leafIndex": 8,
+      "metadata": {
+        "assetName": "glab_1.132.0_linux_amd64.tar.gz",
+        "checksumsTxtMatched": true,
+        "commitSha": "00f5b8fe102e1a07471aadd5a2e44f6ff1befeeb",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "build_binary_tarball",
+        "tag": "v1.132.0"
+      },
+      "metadataSha256": "2a357c8da6d9b42040be9412a9e0c640cb70784120022ff3021cef64709f3fc2",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "a5aec1be8401d06c9d53f05e81e3db65bf7f32a49e9dfb670ff08ecc396a10c2"
+        },
+        {
+          "side": "right",
+          "hashHex": "f0c6feaeae682040bf699f9931d40e4fbc470663115d4f8d2c7c0ba66444fcef"
+        },
+        {
+          "side": "right",
+          "hashHex": "57c6ec3d9f4e37367fdb390b575af33d140e247a46f5c7e454e0210f9eb7b485"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "5bbb86d75795f64bc934bbf9dda29e9ed3fad52588d316eccd1cbdd18172e8f4",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E132%2E0/checksums%2Etxt",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "0c57e0f4b13cf66ae8b180223929e5f8ccf37359ac0293dd378f8736c483e018",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E132%2E0/glab_1%2E132%2E0_linux_amd64%2Etar%2Egz",
+      "validTime": "2026-11-24T12:24:17.916Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:gl-glab-v1.131.0-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.131.0-build",
+      "binarySha256": "580dbca43835b47267e512476a442f6b2e8785a82b26ccacee22bd7010662b2d",
+      "binarySize": 19862295,
+      "envId": 202,
+      "leafHash": "a5aec1be8401d06c9d53f05e81e3db65bf7f32a49e9dfb670ff08ecc396a10c2",
+      "leafIndex": 9,
+      "metadata": {
+        "assetName": "glab_1.131.0_linux_amd64.tar.gz",
+        "checksumsTxtMatched": true,
+        "commitSha": "206ebab4fc3fa590b720d2885ac890c195c46650",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "build_binary_tarball",
+        "tag": "v1.131.0"
+      },
+      "metadataSha256": "2113813cd625e14321b7ee6f9bc4abd0e892c389fbedcd95be3fbd4bdfb1990b",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "cb998538f7e32f5cc2ab26227ad902fd6fc4970f1a6b0e1b444ebdfb0c675bfd"
+        },
+        {
+          "side": "right",
+          "hashHex": "f0c6feaeae682040bf699f9931d40e4fbc470663115d4f8d2c7c0ba66444fcef"
+        },
+        {
+          "side": "right",
+          "hashHex": "57c6ec3d9f4e37367fdb390b575af33d140e247a46f5c7e454e0210f9eb7b485"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "3de10dbebd6b0483f11a0fe8dfa397aa5212562766072e651aa81a2f41a9e924",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E131%2E0/checksums%2Etxt",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "c1b966b842bff7cb416b71eb8f61365fd5f3ec116e85cc01c1c052f02179055e",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E131%2E0/glab_1%2E131%2E0_linux_amd64%2Etar%2Egz",
+      "validTime": "2026-11-17T12:17:04.280Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:zenodo-24868601-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868601-build",
+      "binarySha256": "119a5d6aac4a9757c24869145001c05a6132eacdf4191a0d6188a1d775439f3e",
+      "binarySize": 445,
+      "envId": 203,
+      "leafHash": "2c92075b188631399f2308979839d0400ba0fee7bc6d4c1013e48084347a94a7",
+      "leafIndex": 10,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868601",
+        "fileKey": "RPM-GPG-KEY-py-pdftools",
+        "forge": "zenodo",
+        "recordId": "24868601",
+        "role": "archived_software_bundle",
+        "zenodoMd5ChecksumMatched": true
+      },
+      "metadataSha256": "24ae0696e20cce9eb67782236b41af5db9ae8c26da90740dcb80b6d7b2565cbd",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "e49f495c47201d871ed5af2e7238c9c2b6f21c41a7b08b0af73ef2b089d3792c"
+        },
+        {
+          "side": "left",
+          "hashHex": "f522711fe452a690c2e0e0e6f97d79fa163b86692d2d030efa96444e35ec6957"
+        },
+        {
+          "side": "right",
+          "hashHex": "57c6ec3d9f4e37367fdb390b575af33d140e247a46f5c7e454e0210f9eb7b485"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "6d65fc222eae1ba820ac78dd22a8be248b5fd1587a244bc9f64bad7f8a3603bc",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868601",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "c9668bb54c17e05a54ba2125b09a55e08084d05f6af1251f8bfaa95708350164",
+      "uri": "https://zenodo.org/api/records/24868601/files/RPM-GPG-KEY-py-pdftools/content",
+      "validTime": "2026-12-05T17:19:51.691752+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:zenodo-24851303-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24851303-build",
+      "binarySha256": "520297a27044644553e7a28d5fb9f67e0d98190265a37086d4283c0970190f7f",
+      "binarySize": 810241,
+      "envId": 203,
+      "leafHash": "e49f495c47201d871ed5af2e7238c9c2b6f21c41a7b08b0af73ef2b089d3792c",
+      "leafIndex": 11,
+      "metadata": {
+        "doi": "10.5281/zenodo.24851303",
+        "fileKey": "InstaData Scraper for Chrome.zip",
+        "forge": "zenodo",
+        "recordId": "24851303",
+        "role": "archived_software_bundle",
+        "zenodoMd5ChecksumMatched": true
+      },
+      "metadataSha256": "472665bb82b3a3801417749cda4c20f5f3a786072f64b6bb5f790b7488c223dc",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "2c92075b188631399f2308979839d0400ba0fee7bc6d4c1013e48084347a94a7"
+        },
+        {
+          "side": "left",
+          "hashHex": "f522711fe452a690c2e0e0e6f97d79fa163b86692d2d030efa96444e35ec6957"
+        },
+        {
+          "side": "right",
+          "hashHex": "57c6ec3d9f4e37367fdb390b575af33d140e247a46f5c7e454e0210f9eb7b485"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "6e57d6b94e557622ab3c9e725791ccd974cb683b6b871a5459082b0915cb4dba",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24851303",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "7abd129d49011fd6692f077724a29e9c011623f9c62295260719b0decb9404b0",
+      "uri": "https://zenodo.org/api/records/24851303/files/InstaData%20Scraper%20for%20Chrome.zip/content",
+      "validTime": "2026-12-05T17:13:42.951286+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:zenodo-24868420-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868420-build",
+      "binarySha256": "6dc7e86ce621fc6f35715bf3cb605f4a05aa48589124f83a30f7fb3ced731461",
+      "binarySize": 828126,
+      "envId": 203,
+      "leafHash": "358b552a226ec29ad711841d5be26ee9564390f2ab3e2c2d623f52b2ec91cf1f",
+      "leafIndex": 12,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868420",
+        "fileKey": "MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025-CalCOFI_v1.0.zip",
+        "forge": "zenodo",
+        "recordId": "24868420",
+        "role": "archived_software_bundle",
+        "zenodoMd5ChecksumMatched": true
+      },
+      "metadataSha256": "84bdbb0f06bc30043050f0e563cf954a5991b7f404db409e19ff1c7f170da63a",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "32cc562fdb6b6fae0402ea4160a61a0e672d7816e4ccd0746098f7c1db804709"
+        },
+        {
+          "side": "right",
+          "hashHex": "ffdce353a6635fc6a3359b147d709f86b9d146acdd698d881b68e17cc8963a49"
+        },
+        {
+          "side": "left",
+          "hashHex": "b381cc6ff20882dd262986bd33bbe1e98c07655c8dba479381f0b015aea6ebaf"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "5268378f9814a07d92b99163c6f64f65dc28affa788fb555cd4996fd23cfc852",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868420",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "0c8f0d02124b95e73a74360861362ceb9375fa876b638bf019f6837943b44274",
+      "uri": "https://zenodo.org/api/records/24868420/files/MarineBioAcousticsRC/CalCOFI_visual_survey_data_2004_2025-CalCOFI_v1.0.zip/content",
+      "validTime": "2026-12-05T17:10:02.179396+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:zenodo-24868309-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868309-build",
+      "binarySha256": "5c2094872eb1afb7e2fce1e08a9b921f28a0df1f49402f399436b9a177fc8d40",
+      "binarySize": 2857004,
+      "envId": 203,
+      "leafHash": "32cc562fdb6b6fae0402ea4160a61a0e672d7816e4ccd0746098f7c1db804709",
+      "leafIndex": 13,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868309",
+        "fileKey": "gammasim/obdeect-v0.13.1.zip",
+        "forge": "zenodo",
+        "recordId": "24868309",
+        "role": "archived_software_bundle",
+        "zenodoMd5ChecksumMatched": true
+      },
+      "metadataSha256": "5df5c27c5731208b6e83166216610612b76c4c719bc79c1ff735ee31313cbba8",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "358b552a226ec29ad711841d5be26ee9564390f2ab3e2c2d623f52b2ec91cf1f"
+        },
+        {
+          "side": "right",
+          "hashHex": "ffdce353a6635fc6a3359b147d709f86b9d146acdd698d881b68e17cc8963a49"
+        },
+        {
+          "side": "left",
+          "hashHex": "b381cc6ff20882dd262986bd33bbe1e98c07655c8dba479381f0b015aea6ebaf"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "687bc5e3e1d2ccd0cc88555e0bd957daaf7104042c9f897ed90778a1ca83812b",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868309",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "a2e5caf8fb47c46fd3197ee3d299b22a02e3ad6050d2a0694d62a7f6a534398e",
+      "uri": "https://zenodo.org/api/records/24868309/files/gammasim/obdeect-v0.13.1.zip/content",
+      "validTime": "2026-12-05T17:03:21.683041+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:zenodo-24868225-build",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868225-build",
+      "binarySha256": "5662b45a99690386c69959283d0a1e1d68b16ff87d6be5228e8316d18a82b602",
+      "binarySize": 389367,
+      "envId": 203,
+      "leafHash": "be4afd1547c775824fb5838259609945dc991c4f46bb725a630f17936bae1094",
+      "leafIndex": 14,
+      "metadata": {
+        "doi": "10.5281/zenodo.24868225",
+        "fileKey": "JuliaQUBO/QUBOLib.jl-v0.2.10.zip",
+        "forge": "zenodo",
+        "recordId": "24868225",
+        "role": "archived_software_bundle",
+        "zenodoMd5ChecksumMatched": true
+      },
+      "metadataSha256": "0a84a07b3e1622418ee0577aabdc21ba4ae39bdc86ad533d956127da0cde7084",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "19d58658c914ffc28373ec03ef03ad24f38da437ccecf28ef2d5175d4a28de5c"
+        },
+        {
+          "side": "left",
+          "hashHex": "69ae2ceae0c9ac58eed19a4e72077a94c64ec91ec7ea7c842895c14f72ead29b"
+        },
+        {
+          "side": "left",
+          "hashHex": "b381cc6ff20882dd262986bd33bbe1e98c07655c8dba479381f0b015aea6ebaf"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "86b66575e2eab0169dbec20a23a741b4828ee92360997a26a81f40418ee39694",
+      "provenanceUri": "https://api.datacite.org/dois/10.5281%2Fzenodo.24868225",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "cb76ac849d2857bf26ba48f7f63c408dd627e0bcbd9578c4045618f2c3fac2b7",
+      "uri": "https://zenodo.org/api/records/24868225/files/JuliaQUBO/QUBOLib.jl-v0.2.10.zip/content",
+      "validTime": "2026-12-05T16:59:19.232532+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:arxiv-2612.06234v1-pdf",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06234v1-pdf",
+      "binarySha256": "83bb929f2761e9f6ebedb25b1f41b9d4ed1b54d5a4cc154734b2010f0068afad",
+      "binarySize": 534000,
+      "envId": 204,
+      "leafHash": "19d58658c914ffc28373ec03ef03ad24f38da437ccecf28ef2d5175d4a28de5c",
+      "leafIndex": 15,
+      "metadata": {
+        "arxivId": "2612.06234v1",
+        "etag": "CKKnm7PwuJgDEAI=",
+        "forge": "arxiv",
+        "lastModified": "Fri, 04 Dec 2026 04:08:14 GMT",
+        "role": "compiled_pdf_artifact",
+        "title": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking"
+      },
+      "metadataSha256": "720d51c487a133850c4cfd7b4c97be11e37c54ffcb973c3d0671ae06610b1868",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "be4afd1547c775824fb5838259609945dc991c4f46bb725a630f17936bae1094"
+        },
+        {
+          "side": "left",
+          "hashHex": "69ae2ceae0c9ac58eed19a4e72077a94c64ec91ec7ea7c842895c14f72ead29b"
+        },
+        {
+          "side": "left",
+          "hashHex": "b381cc6ff20882dd262986bd33bbe1e98c07655c8dba479381f0b015aea6ebaf"
+        },
+        {
+          "side": "left",
+          "hashHex": "84ed92090e223ddd72360312ec23d7a64eb0ac0eacad3bc3d028e56d95adf1b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a73a8ef1772d07c30225d02ab95530c9582ea6a800bbe2da124341aef43950f"
+        }
+      ],
+      "provenanceSha256": "3d4cc112c4a898a7dee542339b94411465ff34e752605c7842668145dc6b7bfb",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06234v1",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "e9d57d3660a63a1dae709917b805004fa421a0fd5b74982a237dc851f601cdef",
+      "uri": "https://arxiv.org/pdf/2612.06234v1",
+      "validTime": "2026-12-03T18:34:58Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:arxiv-2612.06198v1-pdf",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06198v1-pdf",
+      "binarySha256": "bb1eadda2372f38578c276833acfc63ba73441c58b430bf3464e9891c69d3950",
+      "binarySize": 459215,
+      "envId": 204,
+      "leafHash": "47bb34ee76db95be0040c9a69977a68ed87655003705a604da10d1c2631f39be",
+      "leafIndex": 16,
+      "metadata": {
+        "arxivId": "2612.06198v1",
+        "etag": "CNu70NPvuJgDEAI=",
+        "forge": "arxiv",
+        "lastModified": "Fri, 04 Dec 2026 04:04:53 GMT",
+        "role": "compiled_pdf_artifact",
+        "title": "Impossibility of PKE from Quantum Random Oracles via a Strong Aaronson-Ambainis Simulation Theorem"
+      },
+      "metadataSha256": "e01ff550fbcd868e2eccf4ec79de97c1338a5399ce183c38d1eb2a3a51b84c0b",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "64f348dda707a2176395c5178f86fa26995a80137ee116a343dd694bff3e60b0"
+        },
+        {
+          "side": "right",
+          "hashHex": "59fe7412debdbecf823cd6a1b868d35c99758f7d00646218810a20c3a619b982"
+        },
+        {
+          "side": "left",
+          "hashHex": "24442f172e07ac3e2b238fe62987c2b7534801caf93825652593839c131adc78"
+        }
+      ],
+      "provenanceSha256": "d6cec8c622c62045f30c591a61468dda1bd7603ad9887ab9c4bd5c142869fad6",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06198v1",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "b03da3c64884daa79f57b85e343b28a736ec6d9191217ad82cfe22125042b829",
+      "uri": "https://arxiv.org/pdf/2612.06198v1",
+      "validTime": "2026-12-03T18:16:50Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:arxiv-2612.06137v1-pdf",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06137v1-pdf",
+      "binarySha256": "5d3689ea4fac4d71ff345530da140928c6ee389fd189727598499854706d0b9a",
+      "binarySize": 3139039,
+      "envId": 204,
+      "leafHash": "64f348dda707a2176395c5178f86fa26995a80137ee116a343dd694bff3e60b0",
+      "leafIndex": 17,
+      "metadata": {
+        "arxivId": "2612.06137v1",
+        "etag": "\"sha256:8b45e42c9e967b4fa9cde914f9005a7c17d681b5e9bc467348ea5089ee0c22b5\"",
+        "forge": "arxiv",
+        "lastModified": "Fri, 04 Dec 2026 03:59:40 GMT",
+        "role": "compiled_pdf_artifact",
+        "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents"
+      },
+      "metadataSha256": "9947629485403a3390137e2dfdcbf563fb880f1af9eed688469fd4dce4527e72",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "47bb34ee76db95be0040c9a69977a68ed87655003705a604da10d1c2631f39be"
+        },
+        {
+          "side": "right",
+          "hashHex": "59fe7412debdbecf823cd6a1b868d35c99758f7d00646218810a20c3a619b982"
+        },
+        {
+          "side": "left",
+          "hashHex": "24442f172e07ac3e2b238fe62987c2b7534801caf93825652593839c131adc78"
+        }
+      ],
+      "provenanceSha256": "4c7723ff2046950d81ad25995829d05fadcc31d342820234aae1fd8c0e69ae50",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06137v1",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "e597d21398ba7cf08e64fdfc6ae50a9a26645612f68b8b28a73632bcd4126823",
+      "uri": "https://arxiv.org/pdf/2612.06137v1",
+      "validTime": "2026-12-03T17:38:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:arxiv-2612.06132v1-pdf",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06132v1-pdf",
+      "binarySha256": "76d750bb23110a22125f3f9a39d02a27df811af096a51d5e95de91b931cec993",
+      "binarySize": 1001071,
+      "envId": 204,
+      "leafHash": "a9f50912cf82761a7ddd5dc3253e06f5b21e502489f011f92844e294ef2f8735",
+      "leafIndex": 18,
+      "metadata": {
+        "arxivId": "2612.06132v1",
+        "etag": "CPnV5rbuuJgDEAI=",
+        "forge": "arxiv",
+        "lastModified": "Fri, 04 Dec 2026 03:59:25 GMT",
+        "role": "compiled_pdf_artifact",
+        "title": "Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs"
+      },
+      "metadataSha256": "bd1e9f7e5e4e97a4b506e0f775c66b5e3c1058d17d2a9a3a1b5e6a3f870fe9ab",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "416db3b7011430ba8257010bf03c0e803481de4aed1886cc6545182ae0f11248"
+        },
+        {
+          "side": "left",
+          "hashHex": "f6223c92d9bef442e90d89b08a750d66a67fa1ca65ed6ea48ac1e401a8e05f71"
+        },
+        {
+          "side": "left",
+          "hashHex": "24442f172e07ac3e2b238fe62987c2b7534801caf93825652593839c131adc78"
+        }
+      ],
+      "provenanceSha256": "9349735467964c7470e9a3c9395c7094ab29aa49b8670d3a4d05df8bea1265a3",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06132v1",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "0f33d29ba0d0a919a4dd40be676d602109d5017d4cc0e87029b23eb2eb36923a",
+      "uri": "https://arxiv.org/pdf/2612.06132v1",
+      "validTime": "2026-12-03T17:35:11Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier2_build_artifact:arxiv-2612.06106v1-pdf",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06106v1-pdf",
+      "binarySha256": "2ffa5e6f49f4718637bc0e5d002380a28727e9ecd35c991081031d2b34117915",
+      "binarySize": 474470,
+      "envId": 204,
+      "leafHash": "416db3b7011430ba8257010bf03c0e803481de4aed1886cc6545182ae0f11248",
+      "leafIndex": 19,
+      "metadata": {
+        "arxivId": "2612.06106v1",
+        "etag": "CPrp493tuJgDEAI=",
+        "forge": "arxiv",
+        "lastModified": "Fri, 04 Dec 2026 03:56:18 GMT",
+        "role": "compiled_pdf_artifact",
+        "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?"
+      },
+      "metadataSha256": "483f406583102a0b041aacfa236c09b8692352ebcae061d909f783abb8d27573",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "a9f50912cf82761a7ddd5dc3253e06f5b21e502489f011f92844e294ef2f8735"
+        },
+        {
+          "side": "left",
+          "hashHex": "f6223c92d9bef442e90d89b08a750d66a67fa1ca65ed6ea48ac1e401a8e05f71"
+        },
+        {
+          "side": "left",
+          "hashHex": "24442f172e07ac3e2b238fe62987c2b7534801caf93825652593839c131adc78"
+        }
+      ],
+      "provenanceSha256": "975293b09ec32b6e7c06f6c1332f9158d9040f1ff11f35a9c2e0c76fca6e7b3b",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06106v1",
+      "tier": "TIER2_BUILD_ARTIFACT",
+      "upstreamLeafHash": "611fd032efac9d10353efda4b44651b98d8a1fc511a17d7f7bf39c1b9f8342e2",
+      "uri": "https://arxiv.org/pdf/2612.06106v1",
+      "validTime": "2026-12-03T17:23:41Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gh-cosign-v2.6.6-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v2.6.6-pkg",
+      "binarySha256": "3b656ad4c88e1e1173715c4f27019818a30df79958fd8738fc7db9109990baed",
+      "binarySize": 96,
+      "envId": 301,
+      "leafHash": "19c4ce54c27450511df9721d520963b65d58a208cfbb7517ef2a6c2a893c90af",
+      "leafIndex": 0,
+      "metadata": {
+        "assetId": 827644262,
+        "assetName": "cosign-2.6.6-1.armv7hl.rpm-keyless.sig",
+        "commitSha": "75f97a8b8b2e018b75b53bf7ecfa1afce63a0213",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "releaseId": 467892489,
+        "repo": "sigstore/cosign",
+        "role": "published_package",
+        "tag": "v2.6.6"
+      },
+      "metadataSha256": "dbff4d9ce22481c622f300f154f90721b66d94cfa8c91ad889f6c5c3037fc235",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "23dbda041e4532a32c567b358d12f75c5aa4edb24fe71d12a85da7c8adae6394"
+        },
+        {
+          "side": "right",
+          "hashHex": "3ca7cce23600294c0796450d8efa6e4ec669f13c29579543e8a0a388d24fc50c"
+        },
+        {
+          "side": "right",
+          "hashHex": "b3b93dca7f6b37f820a03da75f4e13b73395b8095667be05fb93e9ad33221e94"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "823ede2d9034adaa7ac2e6bf50564f6f5ab097cd75297feeeebcbae96be3d72d",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/releases/467892489",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "9921c0f165d2d9b270f6b7534ea60f6418b74eba31417a60e370a81dbbe9a8c5",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v2.6.6/cosign-2.6.6-1.armv7hl.rpm-keyless.sig",
+      "validTime": "2026-12-03T15:13:43Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gh-cosign-v3.1.6-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.6-pkg",
+      "binarySha256": "9f512cf590fb249ba6f7e687bbd9d184294155efac90837f3cb6b7381e3d0935",
+      "binarySize": 6647,
+      "envId": 301,
+      "leafHash": "23dbda041e4532a32c567b358d12f75c5aa4edb24fe71d12a85da7c8adae6394",
+      "leafIndex": 1,
+      "metadata": {
+        "assetId": 793291082,
+        "assetName": "cosign-3.1.6-1.armv7hl.rpm.sigstore.json",
+        "commitSha": "252f10a80ba871152a12e5ee324ad1e02c85d079",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "releaseId": 458690002,
+        "repo": "sigstore/cosign",
+        "role": "published_package",
+        "tag": "v3.1.6"
+      },
+      "metadataSha256": "f64f907e5f4e6fa7cfa90797b4d657355b6657b62ab5ffeb6e0d35a2b3e5b7d1",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "19c4ce54c27450511df9721d520963b65d58a208cfbb7517ef2a6c2a893c90af"
+        },
+        {
+          "side": "right",
+          "hashHex": "3ca7cce23600294c0796450d8efa6e4ec669f13c29579543e8a0a388d24fc50c"
+        },
+        {
+          "side": "right",
+          "hashHex": "b3b93dca7f6b37f820a03da75f4e13b73395b8095667be05fb93e9ad33221e94"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "90189908afc4ebd2b9ee81120f4ad52dc7619d01b5373fadd753d9531935ff6a",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/releases/458690002",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "ea66464f75054bf8f666b8514d378ccff9bb300555e1531b9660a0e3b284fcaa",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-3.1.6-1.armv7hl.rpm.sigstore.json",
+      "validTime": "2026-11-25T22:06:06Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gh-cosign-v3.1.5-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.5-pkg",
+      "binarySha256": "e0c13481c4685fe51d972cb9cff359b73f605048cd50f355d35e70983635280b",
+      "binarySize": 6367,
+      "envId": 301,
+      "leafHash": "b96e2798f693402c22d677e20b6b354146aae874ea8cbb0de2b101122a2878b1",
+      "leafIndex": 2,
+      "metadata": {
+        "assetId": 787771747,
+        "assetName": "cosign-3.1.5-1.armv7hl.rpm.sigstore.json",
+        "commitSha": "e5a0818ca5729481095773409e9c1b60cc278e8d",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "releaseId": 456966842,
+        "repo": "sigstore/cosign",
+        "role": "published_package",
+        "tag": "v3.1.5"
+      },
+      "metadataSha256": "0fd11d424675f023738a977745e80a94c3c9cbe65975dcd3070e1cfad013a201",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "ab4395355271184a6c52a910df0ec73302dc12a6daf5c2a234819028acceb414"
+        },
+        {
+          "side": "left",
+          "hashHex": "2b85e38f64e28b48018959572bc18bbe5a66af0c4515baaf76a7b2b0f424f348"
+        },
+        {
+          "side": "right",
+          "hashHex": "b3b93dca7f6b37f820a03da75f4e13b73395b8095667be05fb93e9ad33221e94"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "c66e6ddfef8684fa6db596a957d01214b4da3dc388e4d125a62fb980f7a462c1",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/releases/456966842",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "028422330294bf5479b05a07fbea377b7bc79705234754e38be400cd6083d8e2",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign-3.1.5-1.armv7hl.rpm.sigstore.json",
+      "validTime": "2026-11-24T15:47:22Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gh-cosign-v3.1.4-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.4-pkg",
+      "binarySha256": "a6f5d31ca36ff6584f13774bbc79ea3ea3ebab2e85c54cf3849be4c8e04a9790",
+      "binarySize": 6659,
+      "envId": 301,
+      "leafHash": "ab4395355271184a6c52a910df0ec73302dc12a6daf5c2a234819028acceb414",
+      "leafIndex": 3,
+      "metadata": {
+        "assetId": 660075644,
+        "assetName": "cosign-3.1.4-1.armv7hl.rpm.sigstore.json",
+        "commitSha": "0e48502cf5ef34e2e60bbd3617aa19945712f705",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "releaseId": 418705647,
+        "repo": "sigstore/cosign",
+        "role": "published_package",
+        "tag": "v3.1.4"
+      },
+      "metadataSha256": "e45e5f2626f2eb20da9ea451a0f01042664f3d7b0079df62edd23d2bcfc7b064",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "b96e2798f693402c22d677e20b6b354146aae874ea8cbb0de2b101122a2878b1"
+        },
+        {
+          "side": "left",
+          "hashHex": "2b85e38f64e28b48018959572bc18bbe5a66af0c4515baaf76a7b2b0f424f348"
+        },
+        {
+          "side": "right",
+          "hashHex": "b3b93dca7f6b37f820a03da75f4e13b73395b8095667be05fb93e9ad33221e94"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "105b015e6b788e7b95947560094e08bef6417ce9e82fa151f3cc68c023019c7d",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/releases/418705647",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "b1ed126acc289560b64f20c6552ef9caee5e371c499d9ea0553aa7879676c406",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-3.1.4-1.armv7hl.rpm.sigstore.json",
+      "validTime": "2026-10-20T18:27:42Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gh-cosign-v3.1.3-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gh-cosign-v3.1.3-pkg",
+      "binarySha256": "e4ba0424929b388066ffcb1b966fa7401822ca6dfbe8f3082d8b5e07d08ff72c",
+      "binarySize": 6480,
+      "envId": 301,
+      "leafHash": "c269c024a323eaf8dde6511a8a4b3414b23fa83ced1237c24f9c494736812b87",
+      "leafIndex": 4,
+      "metadata": {
+        "assetId": 503287070,
+        "assetName": "cosign-3.1.3-1.armv7hl.rpm.sigstore.json",
+        "commitSha": "11926fa5bbbbde47e88fc006b625a17769b743b2",
+        "forge": "github",
+        "githubReportedDigestMatched": true,
+        "releaseId": 365912930,
+        "repo": "sigstore/cosign",
+        "role": "published_package",
+        "tag": "v3.1.3"
+      },
+      "metadataSha256": "dd56ae742c5ec15a940efc3b188cc7a6cc5268c31969ccac9d015559cb03e2f4",
+      "platform": "github",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "857d5725c77fc82f71cb58c0ac8151c57fad6b979b4569248e71652cd46faf89"
+        },
+        {
+          "side": "right",
+          "hashHex": "e6c77a079dcf0943edabeb40c4a484dfcc2fcfbda3916b01cb58370f81f38421"
+        },
+        {
+          "side": "left",
+          "hashHex": "99d0eb714d957d18402d5d717f522503cb59bf3e04d0317f62a03f0ecb30c0b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "3c6cbad01e616010e202691e791a6e9e4b204ddfec797070f47db996b4390c60",
+      "provenanceUri": "https://api.github.com/repos/sigstore/cosign/releases/365912930",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "3186ac5eb393c306a2db7da15cbbe1e0e45f93a5009bdb710a71f50439b46187",
+      "uri": "https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-3.1.3-1.armv7hl.rpm.sigstore.json",
+      "validTime": "2026-08-06T01:09:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gl-glab-v1.135.0-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.135.0-pkg",
+      "binarySha256": "43f0b7d211fcfa9025f8309d62a870b3b10300b796ba8c0a57997d97a24ec975",
+      "binarySize": 20806035,
+      "envId": 302,
+      "leafHash": "857d5725c77fc82f71cb58c0ac8151c57fad6b979b4569248e71652cd46faf89",
+      "leafIndex": 5,
+      "metadata": {
+        "assetName": "glab_1.135.0_linux_amd64.rpm",
+        "checksumsTxtMatched": true,
+        "commitSha": "97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "published_registry_package",
+        "tag": "v1.135.0"
+      },
+      "metadataSha256": "704df00166c292965246bd03b6b20ac72039bc044cb6ccb3ba94ed2225ebff69",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "c269c024a323eaf8dde6511a8a4b3414b23fa83ced1237c24f9c494736812b87"
+        },
+        {
+          "side": "right",
+          "hashHex": "e6c77a079dcf0943edabeb40c4a484dfcc2fcfbda3916b01cb58370f81f38421"
+        },
+        {
+          "side": "left",
+          "hashHex": "99d0eb714d957d18402d5d717f522503cb59bf3e04d0317f62a03f0ecb30c0b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "d1af5ffe749ebc9949ea6b14524aa36cecfe0d5b4f6dedcbd236cb0ed127ba6c",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.135.0",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "51cca6659ee836367315f16ac1cb0bb17c012dbd3425c7dfe1f6add6d98b400c",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Erpm",
+      "validTime": "2026-12-03T04:30:49.347Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gl-glab-v1.134.0-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.134.0-pkg",
+      "binarySha256": "a325678bb038ca250ab463813157fdd09cb84e2568e69af4a50d618eeca25aa0",
+      "binarySize": 20744470,
+      "envId": 302,
+      "leafHash": "b455d58d8292d0095986392163bf3d11256772dfeeb3481297f69d90f11966d9",
+      "leafIndex": 6,
+      "metadata": {
+        "assetName": "glab_1.134.0_linux_amd64.rpm",
+        "checksumsTxtMatched": true,
+        "commitSha": "589b73a5b7ab21689e28cf26176bd5a4b589df16",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "published_registry_package",
+        "tag": "v1.134.0"
+      },
+      "metadataSha256": "237fa239600d13622251daa09a22a89d4bfc7294f8fbc990577d261bea1a533c",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "a83bff8d14094c76e6f86ecce988dadf451b383cc1f58038a54955cf92e485c6"
+        },
+        {
+          "side": "left",
+          "hashHex": "21cc0a5e010228a9e54eb14843ae0558d980cfa39eb673769b10c2f83890006a"
+        },
+        {
+          "side": "left",
+          "hashHex": "99d0eb714d957d18402d5d717f522503cb59bf3e04d0317f62a03f0ecb30c0b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "bebd563dc5acc8d2a8435269e5d63f35a8ac7af67798bc511642fa3b46d8c0b0",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.134.0",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "acd153c3be2e993321feb92bcb5c7572c004d66b0bdf73645689fdabf4dc5ff1",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E134%2E0/glab_1%2E134%2E0_linux_amd64%2Erpm",
+      "validTime": "2026-12-01T12:18:20.800Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gl-glab-v1.133.0-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.133.0-pkg",
+      "binarySha256": "e75849024b96b9710964916b899b7547003d403a8430c08b4a265288311db165",
+      "binarySize": 20079740,
+      "envId": 302,
+      "leafHash": "a83bff8d14094c76e6f86ecce988dadf451b383cc1f58038a54955cf92e485c6",
+      "leafIndex": 7,
+      "metadata": {
+        "assetName": "glab_1.133.0_linux_amd64.rpm",
+        "checksumsTxtMatched": true,
+        "commitSha": "093bdd1b82d84dd066eefc9fac91d382e3128899",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "published_registry_package",
+        "tag": "v1.133.0"
+      },
+      "metadataSha256": "fd96e6396b9852b9363e92552df3f9eff95bc592a73650a6d6865c5ac1d105df",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "b455d58d8292d0095986392163bf3d11256772dfeeb3481297f69d90f11966d9"
+        },
+        {
+          "side": "left",
+          "hashHex": "21cc0a5e010228a9e54eb14843ae0558d980cfa39eb673769b10c2f83890006a"
+        },
+        {
+          "side": "left",
+          "hashHex": "99d0eb714d957d18402d5d717f522503cb59bf3e04d0317f62a03f0ecb30c0b5"
+        },
+        {
+          "side": "right",
+          "hashHex": "3474038fe72863eef2d8884ba001a6a0e0857266f8c0837e3a1152bc81cb2ce5"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "b58a2c132b30e12c9a0bb898094f302bfc65359fd9d9c5c19272e6a440d2ce77",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.133.0",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "97193cca65159fad923b9fd4d84418a53e5b4cf93d03d1128c6457d64b078027",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E133%2E0/glab_1%2E133%2E0_linux_amd64%2Erpm",
+      "validTime": "2026-11-25T10:20:31.974Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gl-glab-v1.132.0-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.132.0-pkg",
+      "binarySha256": "bb7c23395b6fe3d2905bd0c6e78276306d7d1c18cec5aa6757eb078e38fd7859",
+      "binarySize": 20069841,
+      "envId": 302,
+      "leafHash": "353d8834546c623b76518e45e364fbe46de4eea9c68c07faffd0882451b86ca8",
+      "leafIndex": 8,
+      "metadata": {
+        "assetName": "glab_1.132.0_linux_amd64.rpm",
+        "checksumsTxtMatched": true,
+        "commitSha": "00f5b8fe102e1a07471aadd5a2e44f6ff1befeeb",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "published_registry_package",
+        "tag": "v1.132.0"
+      },
+      "metadataSha256": "886da0f9b00fb64716a3f7442d4727ad32abeef7cd9de60db1fe848dfec6be65",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "8041374675288bb03e1704bcd9e1340f005d688d8af41784115b8b658d3f7e27"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a4f4a3c827b877e4f043a1813c391922fa502b8b2d51a18cf55290a41f9158c"
+        },
+        {
+          "side": "right",
+          "hashHex": "ff15d3bc4e4b9d25d4093818237f5a78ff2eda35621ead1c52044e9a02dca82d"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "d5ca115a4397d87be1b6a6eb01e1d10c9a748634b46605d37594ee9ac96c4bc1",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.132.0",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "cb998538f7e32f5cc2ab26227ad902fd6fc4970f1a6b0e1b444ebdfb0c675bfd",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E132%2E0/glab_1%2E132%2E0_linux_amd64%2Erpm",
+      "validTime": "2026-11-24T12:24:17.916Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:gl-glab-v1.131.0-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "gl-glab-v1.131.0-pkg",
+      "binarySha256": "843b2baec2d1026c5864c652c0214132235b711bcde91e4ec2765e881720e33b",
+      "binarySize": 19999191,
+      "envId": 302,
+      "leafHash": "8041374675288bb03e1704bcd9e1340f005d688d8af41784115b8b658d3f7e27",
+      "leafIndex": 9,
+      "metadata": {
+        "assetName": "glab_1.131.0_linux_amd64.rpm",
+        "checksumsTxtMatched": true,
+        "commitSha": "206ebab4fc3fa590b720d2885ac890c195c46650",
+        "forge": "gitlab",
+        "project": "gitlab-org/cli",
+        "role": "published_registry_package",
+        "tag": "v1.131.0"
+      },
+      "metadataSha256": "118452b6a1e739e9b9e79c0b5359efd2807e77e0619ac7db72d0d2709dc3e1c7",
+      "platform": "gitlab",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "353d8834546c623b76518e45e364fbe46de4eea9c68c07faffd0882451b86ca8"
+        },
+        {
+          "side": "right",
+          "hashHex": "5a4f4a3c827b877e4f043a1813c391922fa502b8b2d51a18cf55290a41f9158c"
+        },
+        {
+          "side": "right",
+          "hashHex": "ff15d3bc4e4b9d25d4093818237f5a78ff2eda35621ead1c52044e9a02dca82d"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "a67809726b2481c8cb7641f4baa3192903d947a61f03c5dad69b93f9bc53a599",
+      "provenanceUri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.131.0",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "a5aec1be8401d06c9d53f05e81e3db65bf7f32a49e9dfb670ff08ecc396a10c2",
+      "uri": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E131%2E0/glab_1%2E131%2E0_linux_amd64%2Erpm",
+      "validTime": "2026-11-17T12:17:04.280Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:zenodo-24868601-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868601-pkg",
+      "binarySha256": "cb9dc6901b4216d451c73a85eb61ea6226a1273caa358018f181ad90762d2363",
+      "binarySize": 51717,
+      "envId": 303,
+      "leafHash": "eb4c11ebb3df44c061068540a2226cc458f6633e6d27a5262c0bc28c1534fe99",
+      "leafIndex": 10,
+      "metadata": {
+        "conceptRecId": "24401134",
+        "doi": "10.5281/zenodo.24868601",
+        "forge": "zenodo",
+        "license": "gpl-3.0-or-later",
+        "recordId": "24868601",
+        "role": "doi_published_archival_package"
+      },
+      "metadataSha256": "4671793e804690a60fd42da0e4640eac5fc1a2dbf07c5f1a23696b050b0ee235",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "00758dc69c7095f12dc9b2ffa658eb73638b53cf2764815fad7e45f20be7f504"
+        },
+        {
+          "side": "left",
+          "hashHex": "f112ab8d20e590d16cf163fe94f8bc44a2dc33c1995d08d612e733251a7d69f9"
+        },
+        {
+          "side": "right",
+          "hashHex": "ff15d3bc4e4b9d25d4093818237f5a78ff2eda35621ead1c52044e9a02dca82d"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "561fbec8e1f5d065a6cfc46c2bd8eb3faee03d24572e7af2b94c8cf7fecab8ad",
+      "provenanceUri": "https://zenodo.org/api/records/24868601",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "2c92075b188631399f2308979839d0400ba0fee7bc6d4c1013e48084347a94a7",
+      "uri": "https://doi.org/10.5281/zenodo.24868601",
+      "validTime": "2026-12-05T17:19:51.691752+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:zenodo-24851303-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24851303-pkg",
+      "binarySha256": "43d3981b17f744fdd3613bc43620bac2bf9b048b715d2dff7b15d1b5bacd894d",
+      "binarySize": 4007,
+      "envId": 303,
+      "leafHash": "00758dc69c7095f12dc9b2ffa658eb73638b53cf2764815fad7e45f20be7f504",
+      "leafIndex": 11,
+      "metadata": {
+        "conceptRecId": "24851302",
+        "doi": "10.5281/zenodo.24851303",
+        "forge": "zenodo",
+        "license": "mit-license",
+        "recordId": "24851303",
+        "role": "doi_published_archival_package"
+      },
+      "metadataSha256": "981bbc4c12293dc86cd9a044e89a53dbd0c101cafb22a558989eaa92e713bc0a",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "eb4c11ebb3df44c061068540a2226cc458f6633e6d27a5262c0bc28c1534fe99"
+        },
+        {
+          "side": "left",
+          "hashHex": "f112ab8d20e590d16cf163fe94f8bc44a2dc33c1995d08d612e733251a7d69f9"
+        },
+        {
+          "side": "right",
+          "hashHex": "ff15d3bc4e4b9d25d4093818237f5a78ff2eda35621ead1c52044e9a02dca82d"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "2ee2086cdf374b14804e4d8b7fd04bde7916291397f31c1bcbcc5cd183d22784",
+      "provenanceUri": "https://zenodo.org/api/records/24851303",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "e49f495c47201d871ed5af2e7238c9c2b6f21c41a7b08b0af73ef2b089d3792c",
+      "uri": "https://doi.org/10.5281/zenodo.24851303",
+      "validTime": "2026-12-05T17:13:42.951286+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:zenodo-24868420-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868420-pkg",
+      "binarySha256": "a799335cb80b00517081915573042ab6fa6116016c482ca948fa4d2e556a32d5",
+      "binarySize": 885,
+      "envId": 303,
+      "leafHash": "3e1393cfc55c414ed9088a12a07cff3f611ca8109e71a7e9117f6081f2777e76",
+      "leafIndex": 12,
+      "metadata": {
+        "conceptRecId": "24867810",
+        "doi": "10.5281/zenodo.24868420",
+        "forge": "zenodo",
+        "license": "cc-by-4.0",
+        "recordId": "24868420",
+        "role": "doi_published_archival_package"
+      },
+      "metadataSha256": "52fee8d5f22e94d11c3b58895966b448632aea357e0bb7466966f06cccb008a1",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "5b2a8b60f208e7c565373fa91288e6e068c24ac91fdebabf08b96f8fe962e159"
+        },
+        {
+          "side": "right",
+          "hashHex": "3e6ce7ec8fb6753933b3a9f786592bd567be11bfc852922f180bbdd7de6cddde"
+        },
+        {
+          "side": "left",
+          "hashHex": "5e458e794172e6f87b4a297a39b2386bf1f593d19954a9db84a8fb04288c2d5c"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "4e414e0c38b8d0ccca18b2fcf2aec2d1d9a83c6ba21a72de54e51dd432c78fa2",
+      "provenanceUri": "https://zenodo.org/api/records/24868420",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "358b552a226ec29ad711841d5be26ee9564390f2ab3e2c2d623f52b2ec91cf1f",
+      "uri": "https://doi.org/10.5281/zenodo.24868420",
+      "validTime": "2026-12-05T17:10:02.179396+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:zenodo-24868309-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868309-pkg",
+      "binarySha256": "30e3fb3cd96362cf68534bbd6cc1c153439529882e9ae2f3866270732f492e13",
+      "binarySize": 1629,
+      "envId": 303,
+      "leafHash": "5b2a8b60f208e7c565373fa91288e6e068c24ac91fdebabf08b96f8fe962e159",
+      "leafIndex": 13,
+      "metadata": {
+        "conceptRecId": "23942573",
+        "doi": "10.5281/zenodo.24868309",
+        "forge": "zenodo",
+        "license": "bsd-3-clause",
+        "recordId": "24868309",
+        "role": "doi_published_archival_package"
+      },
+      "metadataSha256": "37daf8fe61f09bbc12a90cc080f2d4bf2978efc189625d6b9ddc92c8b3d0899e",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "3e1393cfc55c414ed9088a12a07cff3f611ca8109e71a7e9117f6081f2777e76"
+        },
+        {
+          "side": "right",
+          "hashHex": "3e6ce7ec8fb6753933b3a9f786592bd567be11bfc852922f180bbdd7de6cddde"
+        },
+        {
+          "side": "left",
+          "hashHex": "5e458e794172e6f87b4a297a39b2386bf1f593d19954a9db84a8fb04288c2d5c"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "041e0ee74a2cf0cacd0c504df69dd0e3aa643a6745385c1f2f661ff114b04331",
+      "provenanceUri": "https://zenodo.org/api/records/24868309",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "32cc562fdb6b6fae0402ea4160a61a0e672d7816e4ccd0746098f7c1db804709",
+      "uri": "https://doi.org/10.5281/zenodo.24868309",
+      "validTime": "2026-12-05T17:03:21.683041+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:zenodo-24868225-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "zenodo-24868225-pkg",
+      "binarySha256": "37404d12c4cd01c07103cc1df4e9b390b23239115677aef01ed7c29925dc1091",
+      "binarySize": 1209,
+      "envId": 303,
+      "leafHash": "ffa399ef9c3f6618eeb983976940e82b9db2e7a944189c8ed78914ae255a8ef4",
+      "leafIndex": 14,
+      "metadata": {
+        "conceptRecId": "23745392",
+        "doi": "10.5281/zenodo.24868225",
+        "forge": "zenodo",
+        "license": "mit-license",
+        "recordId": "24868225",
+        "role": "doi_published_archival_package"
+      },
+      "metadataSha256": "5379d8673d09ca81f17ca3fe842a8f2c78da6d790ca9fd88e0d806c15eedd7c7",
+      "platform": "zenodo",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "aa10c72cd48dc32a47647c8b45e60416c13c682032ecd5b6b59c2442e15d5ecb"
+        },
+        {
+          "side": "left",
+          "hashHex": "8b6bde609fc61aa85dea8493af89295248d6f6eba88b50ac270e6aaba76ccd81"
+        },
+        {
+          "side": "left",
+          "hashHex": "5e458e794172e6f87b4a297a39b2386bf1f593d19954a9db84a8fb04288c2d5c"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "7bef8d276347b646e0d6113baa6c22d397863744a70f6eb8b78c6aa5449c007b",
+      "provenanceUri": "https://zenodo.org/api/records/24868225",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "be4afd1547c775824fb5838259609945dc991c4f46bb725a630f17936bae1094",
+      "uri": "https://doi.org/10.5281/zenodo.24868225",
+      "validTime": "2026-12-05T16:59:19.232532+00:00"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:arxiv-2612.06234v1-oai-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06234v1-oai-pkg",
+      "binarySha256": "2648444d1ce3fa143bd888da2e19815e58cc9e0db7e1092cdaad59a6a84ada56",
+      "binarySize": 3545,
+      "envId": 304,
+      "leafHash": "aa10c72cd48dc32a47647c8b45e60416c13c682032ecd5b6b59c2442e15d5ecb",
+      "leafIndex": 15,
+      "metadata": {
+        "arxivId": "2612.06234v1",
+        "baseArxivId": "2612.06234",
+        "forge": "arxiv",
+        "oaiIdentifier": "oai:arXiv.org:2612.06234",
+        "role": "oai_pmh_published_archival_record",
+        "title": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking"
+      },
+      "metadataSha256": "e2589ca615c585ca2986e6b6e977a94ef50cd86f9acc142c9eb537c399e4d0f2",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "ffa399ef9c3f6618eeb983976940e82b9db2e7a944189c8ed78914ae255a8ef4"
+        },
+        {
+          "side": "left",
+          "hashHex": "8b6bde609fc61aa85dea8493af89295248d6f6eba88b50ac270e6aaba76ccd81"
+        },
+        {
+          "side": "left",
+          "hashHex": "5e458e794172e6f87b4a297a39b2386bf1f593d19954a9db84a8fb04288c2d5c"
+        },
+        {
+          "side": "left",
+          "hashHex": "4fbca2aa7b10a1d1ca1ddf50bfd0142df67e0c8049e6a56ffe55812d0e2aaba1"
+        },
+        {
+          "side": "right",
+          "hashHex": "63c1f67c998fb84854e662a4b4dd281cc7e327e06b1a7e3554deb676866e6bab"
+        }
+      ],
+      "provenanceSha256": "3d4cc112c4a898a7dee542339b94411465ff34e752605c7842668145dc6b7bfb",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06234v1",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "19d58658c914ffc28373ec03ef03ad24f38da437ccecf28ef2d5175d4a28de5c",
+      "uri": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2612.06234&metadataPrefix=arXivRaw",
+      "validTime": "2026-12-03T18:34:58Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:arxiv-2612.06198v1-oai-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06198v1-oai-pkg",
+      "binarySha256": "58177498652b4409ebefcbae7a00fbe679ed586882d3b62cbc4cff8bd0198f6e",
+      "binarySize": 2959,
+      "envId": 304,
+      "leafHash": "b5ce4e1048d2536b50005dc4ebfd4a238a3c818da2e68a1aad4a69b88040a4ae",
+      "leafIndex": 16,
+      "metadata": {
+        "arxivId": "2612.06198v1",
+        "baseArxivId": "2612.06198",
+        "forge": "arxiv",
+        "oaiIdentifier": "oai:arXiv.org:2612.06198",
+        "role": "oai_pmh_published_archival_record",
+        "title": "Impossibility of PKE from Quantum Random Oracles via a Strong Aaronson-Ambainis Simulation Theorem"
+      },
+      "metadataSha256": "aa3664219ddf0e6e4f5ad4f4fcb51a077c0a8523f820fdaa1464384464384179",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "68d33089445b956282c0f8112806e901b859b965d24d3432355208031091242c"
+        },
+        {
+          "side": "right",
+          "hashHex": "d30f597110764652cf96d7f4dc1b9014ea7abed73d667511ddc405b6f0f6b8c2"
+        },
+        {
+          "side": "left",
+          "hashHex": "aa6ae8eb28729f97949f4bf43e6d415cb839a5c8384cbbbd83fe6ad196c41cf0"
+        }
+      ],
+      "provenanceSha256": "d6cec8c622c62045f30c591a61468dda1bd7603ad9887ab9c4bd5c142869fad6",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06198v1",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "47bb34ee76db95be0040c9a69977a68ed87655003705a604da10d1c2631f39be",
+      "uri": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2612.06198&metadataPrefix=arXivRaw",
+      "validTime": "2026-12-03T18:16:50Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:arxiv-2612.06137v1-oai-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06137v1-oai-pkg",
+      "binarySha256": "d5ce724a687fad48a49341af5cbfc431d05c57bd00561993c46eab4a508f5c61",
+      "binarySize": 3639,
+      "envId": 304,
+      "leafHash": "68d33089445b956282c0f8112806e901b859b965d24d3432355208031091242c",
+      "leafIndex": 17,
+      "metadata": {
+        "arxivId": "2612.06137v1",
+        "baseArxivId": "2612.06137",
+        "forge": "arxiv",
+        "oaiIdentifier": "oai:arXiv.org:2612.06137",
+        "role": "oai_pmh_published_archival_record",
+        "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents"
+      },
+      "metadataSha256": "4f5baa356a32d31780f506aa064b77aa904cfc7324321369eb215317fe640f6f",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "b5ce4e1048d2536b50005dc4ebfd4a238a3c818da2e68a1aad4a69b88040a4ae"
+        },
+        {
+          "side": "right",
+          "hashHex": "d30f597110764652cf96d7f4dc1b9014ea7abed73d667511ddc405b6f0f6b8c2"
+        },
+        {
+          "side": "left",
+          "hashHex": "aa6ae8eb28729f97949f4bf43e6d415cb839a5c8384cbbbd83fe6ad196c41cf0"
+        }
+      ],
+      "provenanceSha256": "4c7723ff2046950d81ad25995829d05fadcc31d342820234aae1fd8c0e69ae50",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06137v1",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "64f348dda707a2176395c5178f86fa26995a80137ee116a343dd694bff3e60b0",
+      "uri": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2612.06137&metadataPrefix=arXivRaw",
+      "validTime": "2026-12-03T17:38:23Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:arxiv-2612.06132v1-oai-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06132v1-oai-pkg",
+      "binarySha256": "f8b6a405dec1c91020835d888bab480db0512f52f75d44aed6b58a2fdda6e39c",
+      "binarySize": 3124,
+      "envId": 304,
+      "leafHash": "29c9c25be8e0988de390dfdc7414076742b89567a978de62835d4e29513c301d",
+      "leafIndex": 18,
+      "metadata": {
+        "arxivId": "2612.06132v1",
+        "baseArxivId": "2612.06132",
+        "forge": "arxiv",
+        "oaiIdentifier": "oai:arXiv.org:2612.06132",
+        "role": "oai_pmh_published_archival_record",
+        "title": "Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs"
+      },
+      "metadataSha256": "1a222f5e961e3a7b2bbf6736b09173da446ac8e7f4f2b29fbb874badbe9a52c4",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "right",
+          "hashHex": "3db72450d50ad27548fd44ba5c8eb9d7bed674cc7c530dceab47e08125990a34"
+        },
+        {
+          "side": "left",
+          "hashHex": "c4834a43472abab47f74601f36498dc106a2492e1dbdb050f72eb7d1de0c9898"
+        },
+        {
+          "side": "left",
+          "hashHex": "aa6ae8eb28729f97949f4bf43e6d415cb839a5c8384cbbbd83fe6ad196c41cf0"
+        }
+      ],
+      "provenanceSha256": "9349735467964c7470e9a3c9395c7094ab29aa49b8670d3a4d05df8bea1265a3",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06132v1",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "a9f50912cf82761a7ddd5dc3253e06f5b21e502489f011f92844e294ef2f8735",
+      "uri": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2612.06132&metadataPrefix=arXivRaw",
+      "validTime": "2026-12-03T17:35:11Z"
+    },
+    {
+      "@id": "urn:vaieg:artifact:tier3_published_package:arxiv-2612.06106v1-oai-pkg",
+      "@type": [
+        "prov:Entity",
+        "vaieg:TieredSupplyChainArtifact"
+      ],
+      "artifactId": "arxiv-2612.06106v1-oai-pkg",
+      "binarySha256": "a41d9aa2fe8d2417159d7025fe505808c947b08a5337f93ae954a9c05a0c71ce",
+      "binarySize": 2967,
+      "envId": 304,
+      "leafHash": "3db72450d50ad27548fd44ba5c8eb9d7bed674cc7c530dceab47e08125990a34",
+      "leafIndex": 19,
+      "metadata": {
+        "arxivId": "2612.06106v1",
+        "baseArxivId": "2612.06106",
+        "forge": "arxiv",
+        "oaiIdentifier": "oai:arXiv.org:2612.06106",
+        "role": "oai_pmh_published_archival_record",
+        "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?"
+      },
+      "metadataSha256": "82d8c7f7f1b9b82b72a669fd0d9d3fa7fb07bdf6a0b24fdb6bfe0be5f083db0e",
+      "platform": "arxiv",
+      "proofPath": [
+        {
+          "side": "left",
+          "hashHex": "29c9c25be8e0988de390dfdc7414076742b89567a978de62835d4e29513c301d"
+        },
+        {
+          "side": "left",
+          "hashHex": "c4834a43472abab47f74601f36498dc106a2492e1dbdb050f72eb7d1de0c9898"
+        },
+        {
+          "side": "left",
+          "hashHex": "aa6ae8eb28729f97949f4bf43e6d415cb839a5c8384cbbbd83fe6ad196c41cf0"
+        }
+      ],
+      "provenanceSha256": "975293b09ec32b6e7c06f6c1332f9158d9040f1ff11f35a9c2e0c76fca6e7b3b",
+      "provenanceUri": "https://export.arxiv.org/api/query?id_list=2612.06106v1",
+      "tier": "TIER3_PUBLISHED_PACKAGE",
+      "upstreamLeafHash": "416db3b7011430ba8257010bf03c0e803481de4aed1886cc6545182ae0f11248",
+      "uri": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2612.06106&metadataPrefix=arXivRaw",
+      "validTime": "2026-12-03T17:23:41Z"
+    }
+  ],
+  "quantitativeAssessment": {
+    "avgInclusionProofSerializedBytes": 431.4,
+    "avgInclusionProofSteps": 4.6,
+    "avgRawBinaryProofBytes": 151.8,
+    "ed25519SigningLatencyMs": {
+      "superRootMs": 6.7422,
+      "tier1Ms": 0.9674,
+      "tier2Ms": 0.2978,
+      "tier3Ms": 0.2507,
+      "totalMs": 8.258
+    },
+    "harvestTelemetry": {
+      "arxivElapsedMs": 1818.68,
+      "githubElapsedMs": 3164.24,
+      "githubUpstreamDigestCrossChecks": 10,
+      "gitlabChecksumTxtCrossChecks": 10,
+      "gitlabElapsedMs": 8715.1,
+      "parallelWallClockHarvestMs": 8750.02,
+      "totalBinaryBytesHashed": 317725099,
+      "zenodoElapsedMs": 6109.48,
+      "zenodoMd5CrossChecks": 5
+    },
+    "merkleForestBuildLatencyMs": 46.839,
+    "totalArtifactsPerPlatform": {
+      "arxiv": 5,
+      "github": 5,
+      "gitlab": 5,
+      "zenodo": 5
+    },
+    "totalMerkleLeaves": 60,
+    "totalProofSteps": 276,
+    "totalRawProofBytes": 9108,
+    "totalSerializedProofBytes": 25884,
+    "jsonLdDocumentBytes": 131044
+  }
+}
