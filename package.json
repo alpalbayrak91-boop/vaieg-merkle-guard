@@ -1,7 +1,7 @@
 {
   "name": "vaieg-merkle-guard",
-  "version": "0.1.0",
-  "description": "Zero-dependency WebCrypto SHA-256 Tri-Domain Merkle Tree (SBOM/Model/Tool) and Ed25519 Edge Execution Guard with Pure-Init Lean 4 (--trust=0) proofs",
+  "version": "0.2.0",
+  "description": "Zero-dependency WebCrypto SHA-256 Tri-Domain & Multi-Forge Tiered Merkle Tree, Ed25519 Edge Guard, JSON-LD 1.1 Provenance Verifier, and 30 Pure-Init Lean 4 (--trust=0) Proofs",
   "license": "MIT",
   "type": "module",
   "main": "./src/vaieg_merkle_guard.mjs",
@@ -10,10 +10,13 @@
     ".": {
       "types": "./src/vaieg_merkle_guard.d.ts",
       "default": "./src/vaieg_merkle_guard.mjs"
-    }
+    },
+    "./tiered-jsonld": "./src/vaieg_tiered_jsonld.mjs",
+    "./tiered-verifier": "./src/vaieg_tiered_verifier.mjs"
   },
   "scripts": {
     "bench": "node ./benchmarks/bench_10k_supply_graph.mjs ./reports/vaieg_10k_benchmark_report.json",
+    "harvest": "node ./scripts/harvest_and_publish_multi_forge_jsonld.mjs ./reports",
     "test": "python3 -m unittest discover -s tests -v"
   },
   "engines": {

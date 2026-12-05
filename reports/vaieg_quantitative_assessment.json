@@ -1,0 +1,234 @@
+{
+  "adversarialTamperSuite": {
+    "allAttacksBlocked": true,
+    "blockedCount": 8,
+    "results": [
+      {
+        "attackId": "ATK-01-BINARY-SHA256-TAMPER",
+        "errors": [
+          "LEAF_HASH_MISMATCH:gh-cosign-v2.6.6-src",
+          "INVALID_MERKLE_INCLUSION_PATH:gh-cosign-v2.6.6-src",
+          "INVALID_TIER_MULTIPROOF:TIER1_SOURCE_REPO"
+        ],
+        "expectedViolatedProperty": "validity",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 167.3751
+      },
+      {
+        "attackId": "ATK-02-METADATA-DRIFT",
+        "errors": [
+          "METADATA_HASH_MISMATCH:gl-glab-v1.135.0-src"
+        ],
+        "expectedViolatedProperty": "validity",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 399.8996
+      },
+      {
+        "attackId": "ATK-03-FORGED-ED25519-TIER2-SIG",
+        "errors": [
+          "INVALID_TIER_ED25519_SIGNATURE:TIER2_BUILD_ARTIFACT"
+        ],
+        "expectedViolatedProperty": "validity",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 672.3969
+      },
+      {
+        "attackId": "ATK-04-MERKLE-PROOF-CORRUPTION",
+        "errors": [
+          "INVALID_MERKLE_INCLUSION_PATH:zenodo-24868420-src"
+        ],
+        "expectedViolatedProperty": "transparency",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 93.4014
+      },
+      {
+        "attackId": "ATK-05-UNLOGGED-SHADOW-ARTIFACT",
+        "errors": [
+          "LEAF_HASH_MISMATCH:shadow-injected",
+          "TIER_LEAF_COUNT_MISMATCH:TIER1_SOURCE_REPO",
+          "SUPER_ROOT_BINDING_MISMATCH"
+        ],
+        "expectedViolatedProperty": "transparency",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 127.6262
+      },
+      {
+        "attackId": "ATK-06-BROKEN-T1-T2-LINEAGE",
+        "errors": [
+          "LEAF_HASH_MISMATCH:gh-cosign-v2.6.6-build",
+          "INVALID_MERKLE_INCLUSION_PATH:gh-cosign-v2.6.6-build",
+          "INVALID_TIER_MULTIPROOF:TIER2_BUILD_ARTIFACT"
+        ],
+        "expectedViolatedProperty": "validity",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 95.8947
+      },
+      {
+        "attackId": "ATK-07-CROSS-TIER-DOMAIN-CODE-CONFUSION",
+        "errors": [
+          "TIER_DOMAIN_CODE_MISMATCH:TIER1_SOURCE_REPO"
+        ],
+        "expectedViolatedProperty": "separation",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 82.4269
+      },
+      {
+        "attackId": "ATK-08-HERMETIC-ENVID-ESCAPE",
+        "errors": [
+          "LEAF_HASH_MISMATCH:gh-cosign-v2.6.6-src",
+          "INVALID_MERKLE_INCLUSION_PATH:gh-cosign-v2.6.6-src",
+          "INVALID_TIER_MULTIPROOF:TIER1_SOURCE_REPO"
+        ],
+        "expectedViolatedProperty": "separation",
+        "propertyFlaggedFalse": true,
+        "rejected": true,
+        "verifyMs": 52.7266
+      }
+    ],
+    "totalAttacks": 8
+  },
+  "buildAndSignMetrics": {
+    "avgInclusionProofSerializedBytes": 431.4,
+    "avgInclusionProofSteps": 4.6,
+    "avgRawBinaryProofBytes": 151.8,
+    "ed25519SigningLatencyMs": {
+      "superRootMs": 6.7422,
+      "tier1Ms": 0.9674,
+      "tier2Ms": 0.2978,
+      "tier3Ms": 0.2507,
+      "totalMs": 8.258
+    },
+    "harvestTelemetry": {
+      "arxivElapsedMs": 1818.68,
+      "githubElapsedMs": 3164.24,
+      "githubUpstreamDigestCrossChecks": 10,
+      "gitlabChecksumTxtCrossChecks": 10,
+      "gitlabElapsedMs": 8715.1,
+      "parallelWallClockHarvestMs": 8750.02,
+      "totalBinaryBytesHashed": 317725099,
+      "zenodoElapsedMs": 6109.48,
+      "zenodoMd5CrossChecks": 5
+    },
+    "merkleForestBuildLatencyMs": 46.839,
+    "totalArtifactsPerPlatform": {
+      "arxiv": 5,
+      "github": 5,
+      "gitlab": 5,
+      "zenodo": 5
+    },
+    "totalMerkleLeaves": 60,
+    "totalProofSteps": 276,
+    "totalRawProofBytes": 9108,
+    "totalSerializedProofBytes": 25884,
+    "jsonLdDocumentBytes": 131044
+  },
+  "companionVerifierReport": {
+    "errors": [],
+    "latencyMs": {
+      "ed25519VerifyMs": 6.1398,
+      "hashRecomputeMs": 43.5048,
+      "merkleVerifyMs": 111.7493,
+      "totalVerifyMs": 162.6921,
+      "vaiegPropertyCheckMs": 1.2613
+    },
+    "ok": true,
+    "proofStats": {
+      "avgInclusionProofSerializedBytes": 431.4,
+      "avgRawBinaryProofBytes": 151.8,
+      "jsonLdBytes": 102161,
+      "multiproofsVerified": 3,
+      "totalArtifactsChecked": 60,
+      "totalProofSteps": 276,
+      "totalRawProofBytes": 9108,
+      "totalSerializedProofBytes": 25884,
+      "validInclusionProofs": 60
+    },
+    "signatures": {
+      "superRoot": true,
+      "tier1SourceRepo": true,
+      "tier2BuildArtifact": true,
+      "tier3PublishedPackage": true
+    },
+    "vaiegProperties": {
+      "separation": {
+        "checks": {
+          "antiReplayDistinctNonces": true,
+          "disjointCrossTierEnvSets": true,
+          "hermeticEnvPolicyMatch": true,
+          "tierDomainByteIsolation": true
+        },
+        "ok": true
+      },
+      "transparency": {
+        "checks": {
+          "completeIndexCoverageNoShadow": true,
+          "jsonLdContextValid": true,
+          "multiproofsVerifiedAllTiers": true,
+          "rfc9162InclusionAllLeaves": true,
+          "superRootBindsAllThreeTiers": true
+        },
+        "ok": true
+      },
+      "validity": {
+        "checks": {
+          "canonicalMetadataHashesMatch": true,
+          "canonicalTierLeafHashesMatch": true,
+          "crossTierLineageIntact": true,
+          "ed25519SignaturesValidAllRoots": true,
+          "nonTorsionTrustedKey": true,
+          "platformCountsConsistent": true
+        },
+        "ok": true
+      }
+    }
+  },
+  "ed25519WebCryptoMicrobench200": {
+    "iterations": 200,
+    "signMs": {
+      "mean": 0.2792,
+      "p50": 0.1741,
+      "p95": 0.2788,
+      "p99": 6.2034
+    },
+    "verifyMs": {
+      "mean": 0.7507,
+      "p50": 0.3337,
+      "p95": 4.397,
+      "p99": 14.2792
+    }
+  },
+  "harvestTelemetry": {
+    "arxivElapsedMs": 1818.68,
+    "githubElapsedMs": 3164.24,
+    "githubUpstreamDigestCrossChecks": 10,
+    "gitlabChecksumTxtCrossChecks": 10,
+    "gitlabElapsedMs": 8715.1,
+    "parallelWallClockHarvestMs": 8750.02,
+    "totalBinaryBytesHashed": 317725099,
+    "zenodoElapsedMs": 6109.48,
+    "zenodoMd5CrossChecks": 5
+  },
+  "jsonLdDocumentBytes": 131080,
+  "jsonLdDocumentSha256": "7b36be9431fe151cc28493229a9c3670711515e80718fb4845d93de766c0e91a",
+  "packageCode": "HIBRIT-KESIF-202612051636-0CC075",
+  "runtimeCostUsd": 0,
+  "tierRoots": {
+    "superRoot": "b6e33bed7a1ee92285156a6e2c0ba43e26316d1b6b1e7fa2fa6bd55af883ff56",
+    "tier1SourceRepo": "efb953e926f8a181303c0f61c640e73834ce3851ffb48972aa1a0f14618b6728",
+    "tier2BuildArtifact": "538fbe8cfd5e559c0d16ccf890cb5f3f0cb58a7494d700440585ed95803dc13e",
+    "tier3PublishedPackage": "3d798f7c6e55c21cabb9edbf35f8fe01e8db279c2e885ca0b8014f4990261148"
+  },
+  "verificationSuccessSummary": {
+    "adversarialRejectionRate": 1,
+    "benignArtifactPassRate": 1,
+    "signedRootsVerifiedCount": 4,
+    "vaiegPropertiesAllPassed": true
+  }
+}

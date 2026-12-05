@@ -1,67 +1,63 @@
-# vaieg-merkle-guard
+# vaieg-merkle-guard (v0.2.0)
 
 SPDX-License-Identifier: MIT
 
-Zero-dependency **WebCrypto SHA-256 Tri-Domain Merkle Tree (`SBOM`, `MODEL`, `TOOL`)** and **Ed25519 Edge Execution Guard**, paired with a **Pure-Init Lean 4.36.0 (`--trust=0`)** formal proof module (`lean/VaiegMerkleGuard.lean`) and a **Python 3.12 cross-language reference verifier** (`src/vaieg_merkle_guard_py.py`).
+Zero-dependency **WebCrypto SHA-256 Tri-Domain & Multi-Forge Tiered Merkle Tree**, **Ed25519 Edge Execution Guard**, **W3C JSON-LD 1.1 Provenance Publisher & Companion Verifier**, paired with **30 Pure-Init Lean 4.36.0 (`--trust=0`)** formal theorems (`lean/VaiegMerkleGuard.lean`, `lean/VaiegTieredJsonLdGuard.lean`) and **Python 3.11+ cross-language reference verifiers** (`src/vaieg_merkle_guard_py.py`, `src/vaieg_tiered_verifier_py.py`).
 
-Grounded in Okafor, Schorlemmer, Torres-Arias, and Davis, *"SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties"* ([arXiv:2406.10109v1](https://arxiv.org/abs/2406.10109v1), ACM SCORED 2022), IETF RFC 8785 (JCS), IETF RFC 6962 / RFC 9162 (Certificate Transparency Merkle Trees), and IETF RFC 8032 (Ed25519).
+Grounded in Okafor, Schorlemmer, Torres-Arias, and Davis, *"SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties"* ([arXiv:2406.10109v1](https://arxiv.org/abs/2406.10109v1), ACM SCORED 2022), IETF RFC 8785 (JCS), IETF RFC 6962 / RFC 9162 (Certificate Transparency Merkle Trees), IETF RFC 8032 (Ed25519), and W3C JSON-LD 1.1 / PROV-O.
 
-## Architecture
+## v0.2.0 Multi-Forge Tiered Merkle Provenance & JSON-LD Companion Verifier
 
-1. **Tri-Domain Canonical Leaf Isolation (`0x00 || domain_byte || JCS(record)`)**:
-   - `SBOM` (`0x11`): CycloneDX 1.5 component digests
-   - `MODEL` (`0x22`): model weight shard, adapter, and tokenizer digests
-   - `TOOL` (`0x33`): MCP tool capability schema and sandbox digests
-   - Internal nodes hash `0x01 || left_32B || right_32B` under RFC 9162 left-complete binary splits, binding all three domains into one unified 32-byte Merkle root while preventing second-preimage and cross-domain confusion attacks.
-2. **Ed25519 Edge Execution Envelope (`VAIEG-MERKLE-GUARD-V1\x00`)**:
-   - Signs canonical JCS metadata `(chainId, counts: {MODEL, SBOM, TOOL}, epoch, merkleRoot, nonce, signerId)` with WebCrypto Ed25519.
-   - Enforces tri-domain non-emptiness (`SBOM >= 1`, `MODEL >= 1`, `TOOL >= 1`), signer revocation, anti-replay nonces, inclusion/multiproof verification, exact domain tag matching, and hermetic `envId` isolation before admitting any agent artifact execution.
-3. **Deduplicated Tri-Domain RFC 9162 Multiproofs (`proveMulti` / `verifyMulti`)**:
-   - Simultaneously verifies `(SBOM_i, MODEL_j, TOOL_k)` in a single pruned Merkle traversal, saving `5` or `7` sibling hashes on anchor triples (`{0, n, 2n}` in `3n`-leaf trees) according to whether `3n <= 4 * 2^(floor(log2 n))`.
+1. **Live 4-Forge Artifact & Provenance Harvester (`scripts/harvest_and_publish_multi_forge_jsonld.mjs`)**:
+   - Fetches the latest 5 artifacts and associated provenance records from each of **GitHub** (`sigstore/cosign`), **GitLab** (`gitlab-org/cli`), **Zenodo** (open-access software DOIs + DataCite records), and **arXiv** (`cs.CR` e-prints + Atom/OAI-PMH records): **20 supply-chain lineages = 60 byte-verified Merkle leaves** (`317,725,099` raw binary bytes hashed via WebCrypto SHA-256).
+   - Cross-verifies `10/10` GitHub release digests (`asset.digest`), `10/10` GitLab `checksums.txt` entries, and `5/5` Zenodo file checksums.
+2. **3-Tier Domain-Separated RFC 9162 Merkle Forest (`src/vaieg_tiered_jsonld.mjs`)**:
+   - **Tier 1 (`0x41`, `TIER1_SOURCE_REPO`)**: Source repository tarballs & TeX e-print source archives (`efb953e926f8a181303c0f61c640e73834ce3851ffb48972aa1a0f14618b6728`).
+   - **Tier 2 (`0x42`, `TIER2_BUILD_ARTIFACT`)**: Compiled binaries, release bundles, and rendered PDFs cryptographically bound to Tier-1 leaf hashes via `upstreamLeafHash` (`538fbe8cfd5e559c0d16ccf890cb5f3f0cb58a7494d700440585ed95803dc13e`).
+   - **Tier 3 (`0x43`, `TIER3_PUBLISHED_PACKAGE`)**: Published packages, DOI-minted JSON-LD archival records, and OAI-PMH descriptors cryptographically bound to Tier-2 leaf hashes (`3d798f7c6e55c21cabb9edbf35f8fe01e8db279c2e885ca0b8014f4990261148`).
+   - **Unified Super-Root (`0x02` fold)**: `b6e33bed7a1ee92285156a6e2c0ba43e26316d1b6b1e7fa2fa6bd55af883ff56`.
+3. **WebCrypto Ed25519 Edge Guard Root Signing & W3C JSON-LD 1.1 Bundle**:
+   - Signs all 3 tier roots plus the unified super-root via `crypto.subtle.sign({ name: "Ed25519" }, ...)` and publishes signed envelopes, JWK/raw public key material, and all 60 RFC 9162 proof paths + 4-forge multiproofs to `reports/vaieg_multi_forge_provenance.jsonld` (`131,080 B`).
+4. **Companion Verifier & Quantitative Assessment (`src/vaieg_tiered_verifier.mjs`, `src/vaieg_tiered_verifier_py.py`)**:
+   - Recomputes RFC 8785 JCS metadata SHA-256 digests, canonical leaf hashes, 60 RFC 9162 inclusion proof paths (`4.6` steps / `151.80 B` raw binary / `431.40 B` serialized JSON-LD per leaf), 3 multiproofs, and the super-root.
+   - Validates all 4 Ed25519 signatures in both WebCrypto (`162.69 ms` full-bundle verify; 200-iter warm microbench: sign `p50 = 0.1741 ms`, verify `p50 = 0.3337 ms`) and pure-Python strict RFC 8032 (`[L]A == O`, `S < L`, `214.46 ms`).
+   - Verifies the **three VAIEG properties**: **Transparency** (`60/60` logged inclusion paths, zero shadow leaves), **Validity** (`4/4` Ed25519 root signatures + `20/20` unbroken `Tier 1 -> Tier 2 -> Tier 3` lineage triples), and **Separation** (`0x41/0x42/0x43` domain byte isolation + disjoint hermetic `envId` sets `{101..104}`, `{201..204}`, `{301..304}`), blocking `8/8` (`100%`) adversarial tamper classes.
 
-## Pure-Init Lean 4.36.0 Formalization (`lean/VaiegMerkleGuard.lean`)
+## Pure-Init Lean 4.36.0 Formalizations (`30` Zero-Axiom Theorems)
 
-Compiled under `lean --trust=0 -DwarningAsError=true` with zero external imports and zero axioms (`#print axioms` outputs `does not depend on any axioms` for all 18 theorems):
+Compiled under `lean --trust=0 -DwarningAsError=true` with zero external imports, zero `decide` tactics, and zero axioms (`#print axioms` outputs `does not depend on any axioms` for all 30 theorems across `lean/VaiegMerkleGuard.lean` [18 theorems] and `lean/VaiegTieredJsonLdGuard.lean` [12 theorems]):
 
-| # | Theorem | Security / Mathematical Property |
+| # | Module & Theorem | Security / Mathematical Property |
 |---|---|---|
-| 1 | `exec_requires_valid_inclusion_and_sig` | Primary gate: `execGuard = true` implies valid Merkle inclusion proof and valid Ed25519 signature |
-| 2 | `exec_guard_iff_all_gates` | Complete bidirectional (`Iff`) characterization across all 6 pre-execution gates |
-| 3 | `exec_rejects_invalid_inclusion` | Tampered payload or broken Merkle path forces `execGuard = false` |
-| 4 | `exec_rejects_invalid_sig` | Forged signature or revoked/untrusted signer forces `execGuard = false` |
-| 5 | `exec_rejects_replay_nonce` | Replayed nonce in `replayLog` forces `execGuard = false` |
-| 6 | `exec_rejects_missing_tri_domain` | Missing `SBOM`, `MODEL`, or `TOOL` domain forces `execGuard = false` |
-| 7 | `exec_rejects_domain_confusion` | Presenting an `SBOM` leaf for a `TOOL`/`MODEL` slot forces `execGuard = false` |
-| 8 | `exec_rejects_env_escape` | Cross-sandbox execution (`leaf.envId != reqEnvId`) forces `execGuard = false` |
-| 9 | `merkle_path_collision_free_unique` | Collision-free leaf/node hashes uniquely pin `ArtifactLeaf` along any Merkle path |
-| 10 | `omega_lean_tri_root_binding_injective` | Unified `triRoot` injectively binds `(sbomRoot, modelRoot, toolRoot)` |
-| 11 | `omega_lean_transparency_soundness` | Admitted chains satisfy Okafor et al. Section 3.2 `SoKTransparent` |
-| 12 | `omega_lean_transparency_unlogged_rejected` | Shadow/unlogged artifacts fail `execGuard` against every logged root |
-| 13 | `omega_lean_validity_soundness` | Admitted links satisfy Okafor et al. Section 3.2 `SoKValidLink` |
-| 14 | `omega_lean_separation_hermetic_isolation` | Disjoint scheduler `reqEnvId` assignments enforce `SoKSeparated` |
-| 15 | `omega_lean_separation_no_cross_env_leak` | Artifact admitted in `idA` is rejected in every `idB != idA` |
-| 16 | `omega_lean_dag_propagation_containment` | Multi-hop DAG upstream failure blocks downstream execution (`evalDagChain = false`) |
-| 17 | `omega_lean_bitemporal_log_monotonicity` | Append-only log extension `log ++ ext` preserves `SoKTransparent` |
-| 18 | `omega_lean_binary_tree_leaf_internal_law` | Pruned multiproof binary tree satisfies `multiLeaves t = multiInternal t + 1` |
+| 1 | `VaiegTieredJsonLdGuard.tierCode_injective` | Tier domain codes (`0x41`, `0x42`, `0x43`) are strictly injective |
+| 2 | `VaiegTieredJsonLdGuard.tieredSuperRoot_injective` | Collision-free `0x02` super-node fold uniquely pins `(tier1Root, tier2Root, tier3Root)` |
+| 3 | `VaiegTieredJsonLdGuard.companion_verifier_implies_transparency` | Verifier acceptance implies `VaiegProperty1Transparent` across all 3 tiers and super-root |
+| 4 | `VaiegTieredJsonLdGuard.companion_verifier_implies_validity` | Verifier acceptance implies `VaiegProperty2Valid` (Ed25519 root auth + `T1 -> T2 -> T3` lineage) |
+| 5 | `VaiegTieredJsonLdGuard.companion_verifier_implies_separation` | Verifier acceptance implies `VaiegProperty3Separated` (domain isolation + pairwise disjoint `envId`) |
+| 6 | `VaiegTieredJsonLdGuard.companion_verifier_sound_all_three_vaieg_properties` | Unified soundness theorem establishing all three VAIEG SoK properties simultaneously |
+| 7 | `VaiegTieredJsonLdGuard.verifier_rejects_broken_t1_t2_lineage` | Tampered `Tier 1 -> Tier 2` upstream digest forces `verifyTieredChainBundle = false` |
+| 8 | `VaiegTieredJsonLdGuard.verifier_rejects_broken_t2_t3_lineage` | Tampered `Tier 2 -> Tier 3` upstream digest forces `verifyTieredChainBundle = false` |
+| 9 | `VaiegTieredJsonLdGuard.verifier_rejects_cross_tier_confusion` | Cross-tier leaf substitution forces `verifyTieredChainBundle = false` |
+| 10 | `VaiegTieredJsonLdGuard.verifier_rejects_env_overlap` | Hermetic `envId` overlap across tiers forces `verifyTieredChainBundle = false` |
+| 11 | `VaiegTieredJsonLdGuard.verifier_rejects_invalid_super_sig` | Invalid or forged super-root Ed25519 signature forces `verifyTieredChainBundle = false` |
+| 12 | `VaiegTieredJsonLdGuard.transitive_supply_chain_pinning` | Collision-free leaf hashes uniquely pin both upstream build and source leaves from any verified Tier-3 package |
 
-## 10,000-Node Supply-Chain DAG Benchmark
+## Novel Combinatorial Sequences (RFC 9162 Multi-Domain Multiproofs)
 
-Reproduce locally (0.00 USD runtime cost, zero external packages):
+For a `4n`-leaf RFC 9162 tier tree partitioned into 4 equal `n`-leaf forge blocks (`[0, n)`, `[n, 2n)`, `[2n, 3n)`, `[3n, 4n)`):
+- `W_quad(n)` (total external sibling hashes summed over all `n^4` 4-forge quadruples, `n = 1..16`):
+  `0, 64, 459, 2048, 5325, 12528, 25186, 49152, 78651, 125200, 193479, 283392, 404248, 556640, 767700, 1048576`
+- `S_quad(n)` (total sibling hashes saved by deduplicated 4-forge multiproofs vs 4 independent proofs over all `n^4` quadruples, `n = 1..16`):
+  `8, 128, 729, 2048, 6175, 11664, 21462, 32768, 70065, 98800, 136609, 186624, 263640, 343392, 433800, 524288`
+
+For a `3n`-leaf RFC 9162 tri-domain tree (`SBOM`, `MODEL`, `TOOL`, `n = 1..18`):
+- `W_tri(n)`: `0, 24, 120, 384, 810, 1608, 2800, 4608, 6723, 9480, 13838, 18048, 23270, 30632, 39000, 49152, 60656, 71280`
+- `S_tri(n)`: `5, 40, 177, 320, 665, 1416, 2002, 2560, 3888, 5320, 9515, 11328, 13741, 16016, 18375, 20480, 25755, 31104`
+
+## Local Reproduction (`0.00 USD` runtime cost, zero external packages)
 
 ```bash
+node ./scripts/harvest_and_publish_multi_forge_jsonld.mjs ./reports
 node ./benchmarks/bench_10k_supply_graph.mjs ./reports/vaieg_10k_benchmark_report.json
 python3 -m unittest discover -s tests -v
 ```
-
-Deterministic results (`seed = 20261204`, `10,000` nodes = `3,400 SBOM + 3,300 MODEL + 3,300 TOOL`, unified root `ab14faaafab9c3c606f540f4deae4722369a8f4d131664d7c1c757718f671210`):
-- **Precision**: `1.000000` (`TP = 2500/2500` across 8 violation classes, `FP = 0/7500`)
-- **Recall**: `1.000000` (`FN = 0/2500`, `falseAcceptRate = 0.000000`, `falseRejectRate = 0.000000`)
-- **Tri-Domain Multiproof Bandwidth Reduction**: `7.0` sibling hashes saved per tri-domain call (`7000` vs `8400` over 200 calls, `16.67%` reduction)
-
-## Novel Combinatorial Sequences (RFC 9162 Tri-Domain Multiproofs)
-
-For a `3n`-leaf RFC 9162 Merkle tree partitioned into `[0, n)`, `[n, 2n)`, `[2n, 3n)`:
-- `W_tri(n)` (total external sibling hashes summed over all `n^3` tri-domain triples, `n = 1..18`):
-  `0, 24, 120, 384, 810, 1608, 2800, 4608, 6723, 9480, 13838, 18048, 23270, 30632, 39000, 49152, 60656, 71280`
-- `S_tri(n)` (total sibling hashes saved by deduplicated multiproofs vs 3 independent proofs over all `n^3` triples, `n = 1..18`):
-  `5, 40, 177, 320, 665, 1416, 2002, 2560, 3888, 5320, 9515, 11328, 13741, 16016, 18375, 20480, 25755, 31104`
