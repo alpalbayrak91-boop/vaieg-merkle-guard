@@ -7,7 +7,10 @@ date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/alpalbayrak91-boop/vaieg-merkle-guard"
 authors:
-  - name: "AlpLab Research"
+  - family-names: Albayrak
+    given-names: Alp
+    affiliation: "Independent researcher, Istanbul, Turkiye"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
 references:
   - type: article
     title: "SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties"
