@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Reproducible container for VAIEG Regime-Switching Risk-Sensitive HJB & CHRONO-HYPERMEM FFI
+# Package: HIBRIT-KESIF-202612120735-C6EC7F
+FROM python:3.11-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc libc6-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY CITATION.cff LICENSE README.md package.json /app/
+COPY lean /app/lean
+COPY src /app/src
+COPY benchmarks /app/benchmarks
+COPY reports /app/reports
+COPY tests /app/tests
+
+RUN gcc -O3 -fPIC -shared -Wall -Wextra /app/src/chrono_hypermem_kernels.c -o /tmp/libchrono_hypermem_container_verify.so -lm && \
+    python3 -B -O -W error -m unittest tests/test_vaieg_regime_hjb_chrono_c6ec7f.py -v
+
+CMD ["python3", "-B", "-O", "-W", "error", "-m", "unittest", "tests/test_vaieg_regime_hjb_chrono_c6ec7f.py", "-v"]
