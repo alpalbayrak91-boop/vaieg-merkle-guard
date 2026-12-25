@@ -65,7 +65,8 @@ def _recover_x(y: int, sign: int) -> Optional[int]:
 
 _BY = (4 * pow(5, _P - 2, _P)) % _P
 _BX = _recover_x(_BY, 0)
-assert _BX is not None
+if _BX is None:
+    raise RuntimeError("Ed25519 base point x-coordinate recovery failed")
 _BASE_POINT: Point4D = (_BX % _P, _BY % _P, 1, (_BX * _BY) % _P)
 _IDENTITY_POINT: Point4D = (0, 1, 1, 0)
 
@@ -424,7 +425,8 @@ def brute_force_quad_multiproof_weight_and_saved(n: int) -> Tuple[int, int]:
             for c in range(2 * n, 3 * n):
                 for d in range(3 * n, 4 * n):
                     sib, comp = rfc9162_multiproof_stats(m, [a, b, c, d])
-                    assert comp == sib + 3
+                    if comp != sib + 3:
+                        raise ValueError(f"Quad multiproof invariant violated: comp={comp} != sib+3={sib + 3}")
                     tot_w += sib
                     tot_s += (depths[a] + depths[b] + depths[c] + depths[d]) - sib
     return tot_w, tot_s

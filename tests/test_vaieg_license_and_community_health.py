@@ -50,5 +50,18 @@ class TestVaiegLicenseAndCommunityHealth(unittest.TestCase):
         self.assertEqual(len(floats), 0)
 
 
+    def test_04_src_python_modules_have_zero_runtime_asserts(self) -> None:
+        src_files = sorted((REPO_ROOT / "src").glob("*.py"))
+        self.assertGreaterEqual(len(src_files), 2)
+        for path in src_files:
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            assert_lines = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+            self.assertEqual(
+                assert_lines,
+                [],
+                f"Runtime assert statements stripped under python -O found in {path.name}: lines {assert_lines}",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

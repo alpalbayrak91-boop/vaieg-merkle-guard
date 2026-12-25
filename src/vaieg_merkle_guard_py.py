@@ -212,7 +212,8 @@ def brute_force_tri_multiproof_weight_and_saved(n: int) -> Tuple[int, int]:
         for j in range(n, 2 * n):
             for k in range(2 * n, 3 * n):
                 sib, comp = rfc9162_multiproof_stats(m, [i, j, k])
-                assert comp == sib + 2
+                if comp != sib + 2:
+                    raise ValueError(f"Tri multiproof invariant violated: comp={comp} != sib+2={sib + 2}")
                 tot_w += sib
                 tot_s += (depths[i] + depths[j] + depths[k]) - sib
     return tot_w, tot_s
